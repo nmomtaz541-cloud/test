@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeQuest Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Fira+Code:wght@400;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07070f;--s1:#0e0e1c;--s2:#141428;--s3:#1a1a34;
+  --b1:#22223f;--b2:#2e2e55;--b3:#3d3d70;
+  --a1:#6c63ff;--a2:#00d9ff;--a3:#ff5f57;--a4:#00e676;--a5:#ffb300;
+  --tx:#f0f0ff;--mu:#7878aa;--mu2:#aaaac8;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--s1)}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px}
+
+/* ═══ SCREENS ═══ */
+.pg{display:none}.pg.on{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+/* ═══ NAV ═══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;height:60px;
+  background:rgba(7,7,15,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--b1);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  gap:12px;
+}
+.logo{
+  display:flex;align-items:center;gap:8px;cursor:pointer;flex-shrink:0;
+  font-family:'Syne',sans-serif;font-size:19px;font-weight:800;
+  background:linear-gradient(135deg,var(--a1),var(--a2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.logo span{font-size:24px;-webkit-text-fill-color:initial}
+.nav-mid{
+  flex:1;max-width:400px;position:relative;
+}
+.nav-search{
+  width:100%;background:var(--s2);border:1px solid var(--b1);
+  border-radius:10px;padding:9px 16px 9px 40px;
+  font-family:'Tajawal',sans-serif;font-size:14px;color:var(--tx);outline:none;
+  transition:border-color .2s;
+}
+.nav-search:focus{border-color:var(--a1)}
+.nav-search::placeholder{color:var(--mu)}
+.nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mu);pointer-events:none;font-size:15px}
+.nav-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang-sw{display:flex;background:var(--s2);border:1px solid var(--b1);border-radius:9px;overflow:hidden}
+.lang-sw button{
+  background:none;border:none;padding:6px 13px;
+  font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;color:var(--mu);cursor:pointer;transition:.2s
+}
+.lang-sw button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+.pts{
+  background:var(--s2);border:1px solid var(--b1);border-radius:9px;
+  padding:6px 12px;font-size:13px;font-weight:700;color:var(--a5);
+  display:flex;align-items:center;gap:5px;white-space:nowrap
+}
+
+/* ═══ HOME ═══ */
+#home{padding-top:60px}
+.hero{
+  min-height:85vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:60px 20px 40px;position:relative;overflow:hidden
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(108,99,255,.28) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 30% at 10% 80%,rgba(0,217,255,.1) 0%,transparent 50%);
+}
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(108,99,255,.15) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:700px}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.35);
+  border-radius:30px;padding:7px 20px;font-size:13px;color:#b3aaff;margin-bottom:24px
+}
+.hero-pill i{width:7px;height:7px;background:var(--a1);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(50px,10vw,100px);font-weight:800;line-height:.95;margin-bottom:4px}
+.hero h1 .g{background:linear-gradient(135deg,#fff 0%,var(--a2) 55%,var(--a1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(15px,2.5vw,19px);color:var(--mu2);margin:20px auto 0;line-height:1.7;max-width:560px}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.htag{
+  background:var(--s2);border:1px solid var(--b2);border-radius:18px;
+  padding:6px 15px;font-size:13px;color:var(--mu2);cursor:pointer;transition:.2s
+}
+.htag:hover{background:var(--b1);border-color:var(--a1);color:var(--tx)}
+.hero-stats{display:flex;gap:36px;justify-content:center;margin-top:44px;flex-wrap:wrap}
+.hstat span{font-size:34px;font-weight:900;color:var(--a2);display:block}
+.hstat p{font-size:13px;color:var(--mu)}
+
+/* SECTION */
+.section{max-width:1140px;margin:0 auto;padding:0 20px 70px}
+.sec-head{text-align:center;margin-bottom:36px}
+.sec-head h2{font-size:clamp(24px,4vw,38px);font-weight:900;margin-bottom:8px}
+.sec-head p{color:var(--mu2);font-size:15px}
+
+/* CATEGORY PILLS */
+.cat-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.cat-pill{
+  display:flex;align-items:center;gap:7px;
+  background:var(--s2);border:1px solid var(--b1);border-radius:20px;
+  padding:9px 18px;cursor:pointer;transition:all .22s;font-size:14px;font-weight:700
+}
+.cat-pill:hover,.cat-pill.on{background:var(--b1);border-color:var(--a1);color:var(--a2)}
+
+/* LANG CARDS */
+.langs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.lc{
+  background:var(--s2);border:1px solid var(--b1);border-radius:18px;
+  padding:22px 18px;cursor:pointer;transition:all .28s;position:relative;overflow:hidden
+}
+.lc::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--c1,#6c63ff),var(--c2,#00d9ff));
+  opacity:0;transition:opacity .3s;pointer-events:none
+}
+.lc:hover{transform:translateY(-6px);border-color:transparent;box-shadow:0 14px 45px rgba(0,0,0,.5)}
+.lc:hover::before{opacity:.13}
+.lc-icon{font-size:38px;margin-bottom:10px;display:block;position:relative;z-index:1}
+.lc-name{font-size:16px;font-weight:900;position:relative;z-index:1}
+.lc-tag{font-size:11px;color:var(--mu);margin-top:3px;position:relative;z-index:1}
+.lc-bar{height:3px;background:var(--b1);border-radius:3px;margin-top:10px;overflow:hidden;position:relative;z-index:1}
+.lc-bar-in{height:100%;border-radius:3px;transition:width .6s}
+
+/* ═══ COURSE PAGE ═══ */
+#coursePg{padding-top:60px;min-height:100vh}
+.cp-wrap{max-width:1140px;margin:0 auto;padding:30px 20px 0}
+.back-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--s2);border:1px solid var(--b1);border-radius:10px;
+  padding:8px 16px;color:var(--tx);cursor:pointer;font-size:14px;
+  font-family:'Tajawal',sans-serif;transition:.2s;margin-bottom:24px
+}
+.back-btn:hover{background:var(--b1)}
+.cp-hero{display:flex;align-items:center;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.cp-icon{font-size:64px;filter:drop-shadow(0 0 24px rgba(108,99,255,.5))}
+.cp-info h1{font-size:clamp(26px,5vw,46px);font-weight:900}
+.cp-info p{color:var(--mu2);font-size:15px;margin-top:6px;max-width:480px;line-height:1.6}
+.cp-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.cbadge{padding:4px 12px;border-radius:14px;font-size:11px;font-weight:700;border:1px solid}
+
+/* TABS */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--b1);margin-bottom:28px}
+.tab{
+  background:none;border:none;border-bottom:3px solid transparent;
+  padding:12px 20px;font-family:'Tajawal',sans-serif;font-size:15px;
+  font-weight:700;color:var(--mu);cursor:pointer;transition:.2s;
+  display:flex;align-items:center;gap:7px
+}
+.tab.on{color:var(--a2);border-bottom-color:var(--a2)}
+.tab:hover:not(.on){color:var(--tx)}
+
+/* VIDEOS GRID */
+.vids-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.vc{
+  background:var(--s2);border:1px solid var(--b1);border-radius:16px;
+  overflow:hidden;cursor:pointer;transition:all .25s
+}
+.vc:hover{transform:translateY(-5px);border-color:var(--a1);box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.vc-thumb{position:relative;padding-bottom:56.25%;background:#000;overflow:hidden}
+.vc-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.vc:hover .vc-thumb img{transform:scale(1.06)}
+.vc-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.28);
+  display:flex;align-items:center;justify-content:center;transition:background .3s
+}
+.vc:hover .vc-overlay{background:rgba(0,0,0,.1)}
+.vc-play{
+  width:54px;height:54px;background:rgba(255,255,255,.93);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;box-shadow:0 4px 18px rgba(0,0,0,.45);transition:transform .3s
+}
+.vc:hover .vc-play{transform:scale(1.15)}
+.vc-dur{
+  position:absolute;bottom:7px;right:7px;
+  background:rgba(0,0,0,.85);color:#fff;border-radius:5px;
+  padding:2px 6px;font-size:11px;font-family:'Fira Code',monospace;font-weight:600
+}
+.vc-lang{
+  position:absolute;top:7px;right:7px;
+  background:rgba(0,0,0,.78);border-radius:7px;
+  padding:3px 8px;font-size:11px;font-weight:700
+}
+.vc-info{padding:13px 14px}
+.vc-n{font-size:11px;color:var(--mu);font-family:'Fira Code',monospace;margin-bottom:4px}
+.vc-title{font-size:14px;font-weight:700;line-height:1.4;margin-bottom:7px}
+.vc-meta{display:flex;align-items:center;justify-content:space-between}
+.vc-ch{font-size:12px;color:var(--mu2)}
+.vc-views{font-size:11px;color:var(--mu)}
+.yt-btn{
+  display:inline-flex;align-items:center;gap:5px;margin-top:7px;
+  background:#ff0000;border:none;border-radius:7px;padding:5px 11px;
+  color:#fff;font-size:11px;font-weight:700;cursor:pointer;
+  font-family:'Tajawal',sans-serif;transition:background .2s
+}
+.yt-btn:hover{background:#cc0000}
+
+/* VIDEO MODAL */
+.modal{
+  position:fixed;inset:0;z-index:900;
+  background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;
+  padding:16px;opacity:0;pointer-events:none;transition:opacity .3s
+}
+.modal.on{opacity:1;pointer-events:all}
+.modal-box{
+  background:var(--s2);border:1px solid var(--b2);border-radius:20px;
+  width:100%;max-width:860px;overflow:hidden;
+  transform:scale(.94);transition:transform .3s
+}
+.modal.on .modal-box{transform:scale(1)}
+.modal-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--b1);gap:12px
+}
+.modal-title{font-size:15px;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal-actions{display:flex;gap:8px;flex-shrink:0}
+.modal-yt{
+  background:#ff0000;border:none;border-radius:8px;padding:7px 14px;
+  color:#fff;font-family:'Tajawal',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:5px
+}
+.modal-yt:hover{background:#cc0000}
+.modal-close{
+  background:var(--s3);border:1px solid var(--b1);border-radius:8px;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:16px;color:var(--tx);transition:background .2s
+}
+.modal-close:hover{background:var(--b2)}
+.iframe-wrap{position:relative;padding-bottom:56.25%}
+.iframe-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+.modal-ft{
+  padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border-top:1px solid var(--b1)
+}
+.modal-ch{font-size:13px;color:var(--mu2);flex:1}
+.modal-cta{
+  background:linear-gradient(135deg,var(--a1),var(--a2));border:none;
+  border-radius:10px;padding:10px 22px;font-family:'Tajawal',sans-serif;
+  font-size:14px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s;white-space:nowrap
+}
+.modal-cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(108,99,255,.4)}
+
+/* LEVELS */
+.lvl-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.lvl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin-bottom:24px}
+.lvl-btn{
+  background:var(--s2);border:1px solid var(--b1);border-radius:10px;
+  padding:9px 4px;text-align:center;cursor:pointer;transition:all .18s;
+  font-size:12px;font-weight:700;color:var(--mu)
+}
+.lvl-btn:hover{background:var(--b1);color:var(--tx);border-color:var(--a1)}
+.lvl-btn.done{background:rgba(0,230,118,.12);border-color:var(--a4);color:var(--a4)}
+.lvl-btn.act{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-color:transparent;transform:scale(1.1)}
+.lvl-btn.lock{opacity:.25;cursor:not-allowed}
+
+.lvls-list{display:flex;flex-direction:column;gap:10px}
+.lv{
+  background:var(--s2);border:1px solid var(--b1);border-radius:14px;
+  padding:18px 20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s
+}
+.lv:hover{border-color:var(--a1);transform:translateX(-4px)}
+.lv.lock2{opacity:.3;cursor:not-allowed}
+.lv.lock2:hover{transform:none;border-color:var(--b1)}
+.lv-num{
+  width:46px;height:46px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px
+}
+.lv-name{font-size:16px;font-weight:700}
+.lv-sub{font-size:12px;color:var(--mu);margin-top:2px}
+.lv-stars{margin-right:auto;font-size:16px;letter-spacing:2px;flex-shrink:0}
+
+/* QUIZ */
+#quizPg{padding-top:60px;min-height:100vh;display:flex;flex-direction:column}
+.qbar{
+  background:var(--s1);border-bottom:1px solid var(--b1);
+  padding:12px 18px;display:flex;align-items:center;gap:12px
+}
+.qback{
+  background:var(--s2);border:1px solid var(--b1);border-radius:9px;
+  padding:6px 12px;color:var(--tx);font-family:'Tajawal',sans-serif;
+  font-size:13px;cursor:pointer;transition:.2s;flex-shrink:0
+}
+.qback:hover{background:var(--b1)}
+.prog-o{flex:1;height:7px;background:var(--b1);border-radius:7px;overflow:hidden}
+.prog-i{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));border-radius:7px;transition:width .45s}
+.qn{font-size:12px;color:var(--mu);white-space:nowrap}
+.qsc{
+  background:var(--s2);border:1px solid var(--b1);border-radius:9px;
+  padding:6px 12px;font-weight:700;font-size:14px;color:var(--a5);flex-shrink:0
+}
+.qbody{flex:1;display:flex;justify-content:center;padding:24px 16px 36px}
+.qwrap{width:100%;max-width:680px}
+.qcard{background:var(--s2);border:1px solid var(--b1);border-radius:20px;padding:28px;margin-bottom:14px}
+.qtag{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;padding:3px 11px;border-radius:14px;margin-bottom:16px}
+.qtxt{font-size:clamp(16px,3vw,21px);font-weight:700;line-height:1.5;margin-bottom:12px}
+.qcode{
+  background:var(--bg);border:1px solid var(--b1);border-radius:11px;
+  padding:16px;font-family:'Fira Code',monospace;font-size:13px;
+  line-height:1.8;color:var(--a2);margin:10px 0;overflow-x:auto;white-space:pre
+}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  background:var(--s1);border:2px solid var(--b1);border-radius:12px;
+  padding:14px 16px;cursor:pointer;font-family:'Tajawal',sans-serif;
+  font-size:14px;color:var(--tx);text-align:right;
+  display:flex;align-items:center;gap:9px;transition:all .17s
+}
+.opt:hover:not(:disabled){border-color:var(--a1);background:rgba(108,99,255,.07)}
+.opt.ok{border-color:var(--a4)!important;background:rgba(0,230,118,.1)!important}
+.opt.no{border-color:var(--a3)!important;background:rgba(255,95,87,.1)!important}
+.opt-l{width:30px;height:30px;border-radius:7px;background:var(--b1);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.tf-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf{
+  background:var(--s1);border:2px solid var(--b1);border-radius:13px;
+  padding:22px 16px;cursor:pointer;font-family:'Tajawal',sans-serif;
+  font-size:18px;font-weight:900;color:var(--tx);text-align:center;transition:all .2s
+}
+.tf:hover:not(:disabled){transform:scale(1.03)}
+.finp{
+  width:100%;background:var(--s1);border:2px solid var(--b1);border-radius:12px;
+  padding:14px 16px;font-family:'Fira Code',monospace;font-size:16px;color:var(--tx);
+  text-align:center;transition:border-color .2s;margin-bottom:10px;outline:none
+}
+.finp:focus{border-color:var(--a1)}
+.finp.ok{border-color:var(--a4)}
+.finp.no{border-color:var(--a3)}
+.cbtn{
+  width:100%;background:linear-gradient(135deg,var(--a1),var(--a2));
+  border:none;border-radius:12px;padding:13px;
+  font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s
+}
+.cbtn:hover{transform:translateY(-2px);box-shadow:0 7px 25px rgba(108,99,255,.4)}
+.fb{border-radius:13px;padding:16px 18px;display:none;margin-bottom:12px}
+.fb.on{display:block;animation:fadeIn .3s}
+.fb.ok2{background:rgba(0,230,118,.09);border:1px solid var(--a4)}
+.fb.no2{background:rgba(255,95,87,.09);border:1px solid var(--a3)}
+.fbh{font-size:16px;font-weight:700;margin-bottom:4px}
+.fbe{color:var(--mu2);font-size:13px;line-height:1.6}
+.nxt{
+  width:100%;background:var(--s2);border:1px solid var(--b2);border-radius:12px;
+  padding:13px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;
+  color:var(--tx);cursor:pointer;transition:.2s;display:none
+}
+.nxt.on{display:block}
+.nxt:hover{background:var(--b1)}
+
+/* RESULT */
+#resPg{
+  padding-top:60px;min-height:100vh;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:80px 20px;
+  background:radial-gradient(ellipse at 50% 20%,rgba(108,99,255,.18) 0%,transparent 55%),var(--bg)
+}
+.resbox{max-width:500px;width:100%}
+.resem{font-size:80px;margin-bottom:16px}
+.resh{font-size:clamp(34px,7vw,56px);font-weight:900;margin-bottom:10px}
+.ressc{font-size:18px;color:var(--mu2)}
+.ressc b{font-size:50px;font-weight:900;color:var(--a2)}
+.resstars{font-size:36px;letter-spacing:8px;margin:16px 0 28px}
+.resmsg{font-size:15px;color:var(--mu2);max-width:360px;margin:0 auto 32px;line-height:1.7}
+.resbtn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btnp{background:linear-gradient(135deg,var(--a1),var(--a2));border:none;border-radius:12px;padding:12px 28px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s}
+.btnp:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(108,99,255,.4)}
+.btng{background:var(--s2);border:1px solid var(--b2);border-radius:12px;padding:12px 28px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:700;color:var(--tx);cursor:pointer;transition:.2s}
+.btng:hover{background:var(--b1)}
+
+/* FOOTER */
+footer{
+  background:var(--s1);border-top:1px solid var(--b1);
+  padding:44px 20px 28px;text-align:center
+}
+.ft-logo{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.ft-sub{color:var(--mu2);font-size:14px;margin-bottom:28px}
+.social-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.soc{
+  display:flex;align-items:center;gap:9px;border:none;border-radius:12px;
+  padding:12px 22px;color:#fff;font-family:'Tajawal',sans-serif;font-size:15px;
+  font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none
+}
+.soc:hover{transform:translateY(-4px)}
+.soc-fb{background:#1877f2;box-shadow:0 4px 18px rgba(24,119,242,.3)}
+.soc-fb:hover{box-shadow:0 8px 30px rgba(24,119,242,.5)}
+.soc-wa{background:#25d366;box-shadow:0 4px 18px rgba(37,211,102,.3)}
+.soc-wa:hover{box-shadow:0 8px 30px rgba(37,211,102,.5)}
+.soc-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);box-shadow:0 4px 18px rgba(220,39,67,.3)}
+.soc-ig:hover{box-shadow:0 8px 30px rgba(220,39,67,.5)}
+.ft-phone{color:var(--a2);font-family:'Fira Code',monospace;font-size:14px;font-weight:600;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:20px}
+.ft-copy{color:var(--mu);font-size:12px;padding-top:18px;border-top:1px solid var(--b1)}
+
+/* CONFETTI */
+.cp{position:fixed;pointer-events:none;z-index:999;animation:cf linear forwards}
+@keyframes cf{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(900deg);opacity:0}}
+
+@media(max-width:580px){
+  .opts{grid-template-columns:1fr}
+  .tf-row{grid-template-columns:1fr}
+  .langs-grid{grid-template-columns:repeat(2,1fr)}
+  .vids-grid{grid-template-columns:1fr}
+  .nav-mid{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="logo" onclick="goHome()"><span>🚀</span>CodeQuest</div>
+  <div class="nav-mid">
+    <span class="nav-search-icon">🔍</span>
+    <input class="nav-search" id="navSearch" placeholder="ابحث عن لغة..." oninput="filterLangs(this.value)">
+  </div>
+  <div class="nav-r">
+    <div class="lang-sw">
+      <button id="bAr" class="on" onclick="setUI('ar')">🇦🇪 عربي</button>
+      <button id="bEn" onclick="setUI('en')">🇺🇸 EN</button>
+    </div>
+    <div class="pts">⭐<span id="ptsEl">0</span></div>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="home" class="pg on">
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-pill"><i></i><span id="hPill">منصة تعلم البرمجة #1</span></div>
+      <h1><span class="g" id="hTitle">CODE QUEST</span></h1>
+      <p class="hero-sub" id="hSub">اختار أي لغة برمجة، شوف فيديوهات الشرح، والعب واتعلم في 100 مستوى!</p>
+      <div class="hero-tags" id="hTags">
+        <span class="htag" onclick="filterCat('web')">🌐 ويب</span>
+        <span class="htag" onclick="filterCat('mobile')">📱 موبايل</span>
+        <span class="htag" onclick="filterCat('ai')">🤖 AI</span>
+        <span class="htag" onclick="filterCat('db')">🗄️ داتابيز</span>
+        <span class="htag" onclick="filterCat('game')">🎮 ألعاب</span>
+        <span class="htag" onclick="filterCat('sys')">⚙️ أنظمة</span>
+        <span class="htag" onclick="filterCat('data')">📊 Data</span>
+        <span class="htag" onclick="filterCat('all')">📚 الكل</span>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span>80+</span><p id="st1">لغة برمجة</p></div>
+        <div class="hstat"><span>500+</span><p id="st2">فيديو شرح</p></div>
+        <div class="hstat"><span>8000+</span><p id="st3">سؤال تفاعلي</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2 id="secH">💻 اختار لغتك</h2>
+      <p id="secP">كل لغة فيها فيديوهات شغالة + 100 مستوى تحدي</p>
+    </div>
+    <div class="langs-grid" id="langsGrid"></div>
+  </div>
+
+  <footer>
+    <div class="ft-logo">🚀 CodeQuest Pro</div>
+    <p class="ft-sub" id="ftSub">تواصل معنا على وسائل التواصل الاجتماعي</p>
+    <div class="social-row">
+      <a class="soc soc-fb" href="https://www.facebook.com/profile.php?id=61578933273406" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        فيسبوك
+      </a>
+      <a class="soc soc-wa" href="https://wa.me/201129642788" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        واتساب
+      </a>
+      <a class="soc soc-ig" href="https://www.instagram.com/momt.az7350?igsh=MmVldTA5ajN4Zm5m" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        إنستجرام
+      </a>
+    </div>
+    <a class="ft-phone" href="tel:+201129642788">📞 +20 11 2964 2788</a>
+    <p class="ft-copy">© 2025 CodeQuest Pro · جميع الحقوق محفوظة</p>
+  </footer>
+</div>
+
+<!-- ═══ COURSE PAGE ═══ -->
+<div id="coursePg" class="pg">
+  <div class="cp-wrap">
+    <button class="back-btn" onclick="goHome()">← <span id="bkTxt">الرئيسية</span></button>
+    <div class="cp-hero">
+      <div class="cp-icon" id="cpIcon"></div>
+      <div class="cp-info">
+        <h1 id="cpName"></h1>
+        <p id="cpDesc"></p>
+        <div class="cp-badges" id="cpBadges"></div>
+      </div>
+    </div>
+
+    <!-- LEVEL SELECTOR -->
+    <div style="margin-bottom:20px">
+      <div class="lvl-header">
+        <h3 style="font-size:17px;font-weight:900" id="lvlSelH">⚡ اختار المستوى (1-100)</h3>
+        <span style="font-size:12px;color:var(--mu)" id="lvlNote">كل مستوى = 5 أسئلة</span>
+      </div>
+      <div class="lvl-grid" id="lvlGrid"></div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab on" id="tabV2" onclick="swTab('v')">📺 <span id="tabVtxt">فيديوهات</span></button>
+      <button class="tab" id="tabQ2" onclick="swTab('q')">🎮 <span id="tabQtxt">تحديات</span></button>
+    </div>
+
+    <!-- VIDEOS -->
+    <div id="tcVids" style="padding-bottom:60px">
+      <div style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <h3 id="vidH" style="font-size:18px;font-weight:900"></h3>
+        <span style="font-size:12px;color:var(--mu)">📌 اضغط لمشاهدة الفيديو</span>
+      </div>
+      <div class="vids-grid" id="vidsGrid"></div>
+    </div>
+
+    <!-- LEVELS -->
+    <div id="tcLvls" style="display:none;padding-bottom:60px">
+      <div style="margin-bottom:18px">
+        <h3 style="font-size:18px;font-weight:900" id="lvlsH">🎯 مستويات التحدي</h3>
+        <p style="font-size:13px;color:var(--mu2);margin-top:5px" id="lvlsSub">شوف الفيديوهات وبعدين اتحدى نفسك</p>
+      </div>
+      <div class="lvls-list" id="lvlsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal" id="vidModal" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-hd">
+      <span class="modal-title" id="mTitle"></span>
+      <div class="modal-actions">
+        <button class="modal-yt" id="mYTBtn" onclick="openYT()">▶ YouTube</button>
+        <div class="modal-close" onclick="closeVidModal()">✕</div>
+      </div>
+    </div>
+    <div class="iframe-wrap">
+      <iframe id="vidFrame" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+    </div>
+    <div class="modal-ft">
+      <span class="modal-ch" id="mCh"></span>
+      <button class="modal-cta" onclick="closeVidModal();swTab('q')">العب بعد الشرح 🎮</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="quizPg" class="pg">
+  <div class="qbar">
+    <button class="qback" onclick="goCoursePg()">← <span id="qbkTxt">رجوع</span></button>
+    <div class="prog-o"><div class="prog-i" id="progI"></div></div>
+    <span class="qn" id="qN"></span>
+    <div class="qsc">⭐<span id="liveSc">0</span></div>
+  </div>
+  <div class="qbody">
+    <div class="qwrap">
+      <div class="qcard" id="qCard"></div>
+      <div class="fb" id="fbEl"></div>
+      <button class="nxt" id="nxtBtn" onclick="nextQ()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ RESULT ═══ -->
+<div id="resPg" class="pg">
+  <div class="resbox">
+    <div class="resem" id="resEm"></div>
+    <h2 class="resh" id="resH"></h2>
+    <div class="ressc"><b id="resSc"></b> / <span id="resTot"></span></div>
+    <div class="resstars" id="resStars"></div>
+    <p class="resmsg" id="resMsg"></p>
+    <div class="resbtn-row">
+      <button class="btnp" onclick="retryLvl()">🔄 <span id="retryTxt">حاول تاني</span></button>
+      <button class="btng" onclick="goCoursePg()">📚 <span id="moreTxt">مستويات</span></button>
+      <button class="btng" onclick="goHome()">🏠</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════
+//  TRANSLATIONS
+// ════════════════════════════════════════════
+const TR = {
+  ar:{
+    pill:'منصة تعلم البرمجة #1',title:'CODE QUEST',
+    sub:'اختار أي لغة برمجة، شوف فيديوهات الشرح، والعب واتعلم في 100 مستوى!',
+    st1:'لغة برمجة',st2:'فيديو شرح',st3:'سؤال تفاعلي',
+    secH:'💻 اختار لغتك',secP:'كل لغة فيها فيديوهات شغالة + 100 مستوى تحدي',
+    bk:'الرئيسية',lvlSel:'⚡ اختار المستوى (1-100)',lvlNote:'كل مستوى = 5 أسئلة',
+    tabV:'فيديوهات',tabQ:'تحديات',lvlsH:'🎯 مستويات التحدي',
+    lvlsSub:'شوف الفيديوهات وبعدين اتحدى نفسك',
+    qbk:'رجوع',retry:'حاول تاني',more:'مستويات',
+    mcq:'🎯 اختيار متعدد',tf:'⚖️ صح أم غلط',fill:'✍️ أكمل الفراغ',
+    correct:'🎉 صح! ممتاز!',wrong:'😅 غلط!',
+    nxtQ:'السؤال التالي →',showRes:'🏆 النتيجة',
+    confirm:'✓ تأكيد',fillPh:'اكتب إجابتك...',correctAns:'✓ الصح:',
+    perfect:'مثالي! 🏆',great:'رائع! 🌟',tryAgain:'حاول تاني 💪',
+    pmsg:'أنت نجم! كل الإجابات صح!',
+    gmsg:'أداء ممتاز! راجع اللي غلطته.',
+    tmsg:'مش مشكلة! راجع الفيديوهات وجرب.',
+    ftSub:'تواصل معنا',
+    done:'✅',locked:'🔒',
+    openYT:'يوتيوب',vidLang:'🇦🇪 عربي',
+    lvl:'مستوى',qs:'أسئلة',
+  },
+  en:{
+    pill:'#1 Programming Learning Platform',title:'CODE QUEST',
+    sub:'Choose any programming language, watch tutorials, and learn through 100 challenge levels!',
+    st1:'Languages',st2:'Video Tutorials',st3:'Quiz Questions',
+    secH:'💻 Choose Your Language',secP:'Each language has working videos + 100 challenge levels',
+    bk:'Home',lvlSel:'⚡ Choose Level (1-100)',lvlNote:'Each level = 5 questions',
+    tabV:'Videos',tabQ:'Challenges',lvlsH:'🎯 Challenge Levels',
+    lvlsSub:'Watch the videos first, then challenge yourself',
+    qbk:'Back',retry:'Try Again',more:'Levels',
+    mcq:'🎯 Multiple Choice',tf:'⚖️ True or False',fill:'✍️ Fill the Blank',
+    correct:'🎉 Correct!',wrong:'😅 Wrong!',
+    nxtQ:'Next Question →',showRes:'🏆 Results',
+    confirm:'✓ Confirm',fillPh:'Type your answer...',correctAns:'✓ Correct:',
+    perfect:'Perfect! 🏆',great:'Great! 🌟',tryAgain:'Try Again 💪',
+    pmsg:'You are a star! All answers correct!',
+    gmsg:'Great performance! Review your mistakes.',
+    tmsg:'No problem! Watch the videos and try again.',
+    ftSub:'Connect with us on social media',
+    done:'✅',locked:'🔒',
+    openYT:'YouTube',vidLang:'🇺🇸 English',
+    lvl:'Level',qs:'Questions',
+  }
+};
+
+// ════════════════════════════════════════════
+//  80+ LANGUAGES DATA
+// ════════════════════════════════════════════
+const LANGS = [
+  // ── WEB ──
+  {id:'python',n:'Python',icon:'🐍',cat:'ai',c1:'#3776ab',c2:'#ffd343',lv:{ar:'مبتدئ',en:'Beginner'},
+   d:{ar:'لغة سهلة وقوية — AI، ويب، كل حاجة!',en:'Simple & powerful — AI, web, everything!'},
+   vids:{
+    ar:[
+      {id:'lNwBCwujR94',t:'Python للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'18:42',v:'2.1M'},
+      {id:'eI6bBYCXMgI',t:'Python - المتغيرات وأنواع البيانات',ch:'Elzero Web School',dur:'22:15',v:'1.4M'},
+      {id:'wDwFBMFgX0g',t:'Python - الشروط if else elif',ch:'Elzero Web School',dur:'19:30',v:'980K'},
+      {id:'BpO4_4QjALw',t:'Python - الحلقات for و while',ch:'محمد عيسى',dur:'24:00',v:'870K'},
+      {id:'QF5SHLQ8T_c',t:'Python - الدوال Functions',ch:'Elzero Web School',dur:'28:10',v:'760K'},
+      {id:'HGOBQPFzWKo',t:'Python - القوائم Lists كاملة',ch:'Codezilla',dur:'20:45',v:'650K'},
+    ],
+    en:[
+      {id:'rfscVS0vtbw',t:'Learn Python - Full Course for Beginners',ch:'freeCodeCamp',dur:'4:26:52',v:'35M'},
+      {id:'kqtD5dpn9C8',t:'Python Tutorial for Beginners 2024',ch:'Mosh',dur:'1:26:52',v:'8M'},
+      {id:'DZwmZ8Usvnk',t:'Python If Statements Tutorial',ch:'Corey Schafer',dur:'22:05',v:'2.3M'},
+      {id:'94UHCEmprCY',t:'Python For Loops Tutorial',ch:'Corey Schafer',dur:'18:32',v:'1.9M'},
+      {id:'9Os0o3wzS_I',t:'Python Functions Tutorial',ch:'Corey Schafer',dur:'24:42',v:'3.1M'},
+      {id:'W8KRzm-HUcc',t:'Python Lists Tutorial',ch:'Mosh',dur:'27:09',v:'5.2M'},
+    ],
+   }},
+  {id:'js',n:'JavaScript',icon:'⚡',cat:'web',c1:'#f7df1e',c2:'#ff8c00',lv:{ar:'الويب',en:'Web'},
+   d:{ar:'لغة الويب الأشهر في العالم!',en:'The world\'s most popular web language!'},
+   vids:{
+    ar:[
+      {id:'PWM11sVyXTc',t:'JavaScript للمبتدئين - الدرس الأول',ch:'Elzero Web School',dur:'20:15',v:'3.2M'},
+      {id:'eZBTLMD3wSE',t:'JavaScript - المتغيرات let و const',ch:'Elzero Web School',dur:'15:30',v:'1.8M'},
+      {id:'g3HHF_7-B4o',t:'JavaScript - الدوال والـ Arrow Functions',ch:'Elzero Web School',dur:'25:40',v:'1.2M'},
+      {id:'FvkDKfMwHis',t:'JavaScript - المصفوفات Arrays',ch:'Codezilla',dur:'22:00',v:'980K'},
+      {id:'OEV8gMkCHXQ',t:'JavaScript - التعامل مع DOM',ch:'Abdelrahman Gamal',dur:'30:20',v:'890K'},
+      {id:'Iv1JWIHtOu4',t:'JavaScript - الأحداث Events',ch:'Elzero Web School',dur:'18:50',v:'760K'},
+    ],
+    en:[
+      {id:'PkZNo7MFNFg',t:'Learn JavaScript - Full Course for Beginners',ch:'freeCodeCamp',dur:'3:26:42',v:'12M'},
+      {id:'W6NZfCO5SIk',t:'JavaScript Tutorial for Beginners - Full',ch:'Mosh',dur:'1:48:25',v:'9.1M'},
+      {id:'hdI2bqOjy3c',t:'JavaScript Arrays Crash Course',ch:'Traversy Media',dur:'31:48',v:'2.4M'},
+      {id:'y17RuWkWdn8',t:'JavaScript DOM Tutorial',ch:'The Net Ninja',dur:'30:20',v:'1.9M'},
+      {id:'zuegQmMdy8M',t:'JavaScript Crash Course 2024',ch:'Traversy Media',dur:'1:40:30',v:'7.2M'},
+      {id:'DHvZLI3Or1k',t:'JavaScript Promises & Async Await',ch:'Web Dev Simplified',dur:'24:30',v:'2.1M'},
+    ],
+   }},
+  {id:'html',n:'HTML & CSS',icon:'🌐',cat:'web',c1:'#e34f26',c2:'#264de4',lv:{ar:'مبتدئ',en:'Beginner'},
+   d:{ar:'أساس كل موقع ويب — ابدأ من هنا!',en:'The foundation of every website!'},
+   vids:{
+    ar:[
+      {id:'qz0aGYrrlhU',t:'HTML للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'1:30:00',v:'4.1M'},
+      {id:'X1ulCwyhCVM',t:'CSS للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'2:00:00',v:'2.8M'},
+      {id:'z61F2MfDVSM',t:'CSS - الـ Flexbox كاملة',ch:'Codezilla',dur:'35:20',v:'2.1M'},
+      {id:'jV8B24rSN5o',t:'CSS - الـ Grid Layout كاملة',ch:'Elzero Web School',dur:'40:15',v:'1.9M'},
+      {id:'cuHDgirDIGg',t:'CSS - Animations والحركة',ch:'محمد عيسى',dur:'28:45',v:'1.2M'},
+      {id:'qzNIqhWwfj8',t:'CSS - تصميم متجاوب Responsive',ch:'Elzero Web School',dur:'45:00',v:'1.6M'},
+    ],
+    en:[
+      {id:'kUMe1FH4CHE',t:'HTML Full Course - Build a Website Tutorial',ch:'freeCodeCamp',dur:'2:01:22',v:'12M'},
+      {id:'yfoY53QXEnI',t:'CSS Crash Course for Absolute Beginners',ch:'Traversy Media',dur:'1:25:10',v:'7.9M'},
+      {id:'K74l26pE4YA',t:'Flexbox CSS in 20 Minutes',ch:'Traversy Media',dur:'20:04',v:'3.8M'},
+      {id:'9zBsdzdE4sM',t:'CSS Grid Layout Crash Course',ch:'Traversy Media',dur:'28:05',v:'2.3M'},
+      {id:'VQraviuwbzU',t:'HTML & CSS Full Course - Beginner to Pro',ch:'SuperSimpleDev',dur:'6:31:00',v:'4.2M'},
+      {id:'1Rs2ND1ryYc',t:'CSS Tutorial - Zero to Hero',ch:'freeCodeCamp',dur:'6:18:37',v:'5.6M'},
+    ],
+   }},
+  {id:'react',n:'React',icon:'⚛️',cat:'web',c1:'#61dafb',c2:'#0a7ea4',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'المكتبة الأشهر لواجهات الويب الحديثة!',en:'Most popular library for modern web UIs!'},
+   vids:{
+    ar:[
+      {id:'bMknfKXIFA8',t:'React JS للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'5:00:00',v:'1.8M'},
+      {id:'j942wKiXFu8',t:'React - الـ Components والـ JSX',ch:'Codezilla',dur:'30:00',v:'980K'},
+      {id:'TNhaISOUy6Q',t:'React Hooks - useState useEffect',ch:'Abdelrahman Gamal',dur:'45:00',v:'870K'},
+      {id:'4UZrsTqkcW4',t:'React Router - التنقل بين الصفحات',ch:'محمد عيسى',dur:'40:00',v:'760K'},
+      {id:'Law7wfdg_ls',t:'React - Context API كاملة',ch:'Elzero Web School',dur:'35:00',v:'680K'},
+      {id:'cF2lQ_gZeA8',t:'React - Redux Toolkit كاملة',ch:'Codezilla',dur:'55:00',v:'590K'},
+    ],
+    en:[
+      {id:'bMknfKXIFA8',t:'React Course - Beginner Tutorial for React JS',ch:'freeCodeCamp',dur:'11:55:27',v:'4.8M'},
+      {id:'4UZrsTqkcW4',t:'React JS Full Course for Beginners 2024',ch:'Dave Gray',dur:'9:49:32',v:'2.1M'},
+      {id:'TNhaISOUy6Q',t:'React Hooks Tutorial',ch:'Corey Schafer',dur:'1:30:00',v:'1.9M'},
+      {id:'Law7wfdg_ls',t:'React Router v6 Tutorial',ch:'Web Dev Simplified',dur:'28:00',v:'1.4M'},
+      {id:'zM_ZiSl2n2E',t:'React Redux Toolkit Tutorial',ch:'Dave Gray',dur:'1:50:00',v:'1.2M'},
+      {id:'f687hluLBko',t:'React Context & Hooks Tutorial',ch:'The Net Ninja',dur:'1:00:00',v:'1.1M'},
+    ],
+   }},
+  {id:'vue',n:'Vue.js',icon:'💚',cat:'web',c1:'#42b883',c2:'#35495e',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'فريمورك ويب سهل وقوي!',en:'Progressive JavaScript framework!'},
+   vids:{
+    ar:[
+      {id:'qZXt1Aom3Cs',t:'Vue.js للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'4:00:00',v:'890K'},
+      {id:'FXpIoQ_rT_c',t:'Vue 3 - Composition API كاملة',ch:'Abdelrahman Gamal',dur:'45:00',v:'670K'},
+      {id:'5LYrN_cAJoA',t:'Vue Router - إدارة الصفحات',ch:'محمد عيسى',dur:'35:00',v:'540K'},
+      {id:'e-E6UlAJRyY',t:'Vuex - إدارة الحالة',ch:'Codezilla',dur:'40:00',v:'480K'},
+    ],
+    en:[
+      {id:'qZXt1Aom3Cs',t:'Vue.js Tutorial for Beginners - Full Course',ch:'Traversy Media',dur:'3:44:04',v:'2.8M'},
+      {id:'FXpIoQ_rT_c',t:'Vue 3 Crash Course',ch:'Traversy Media',dur:'1:10:00',v:'1.9M'},
+      {id:'5LYrN_cAJoA',t:'Vue Router Complete Tutorial',ch:'The Net Ninja',dur:'1:30:00',v:'1.1M'},
+      {id:'e-E6UlAJRyY',t:'Vuex Tutorial for Beginners',ch:'The Net Ninja',dur:'1:00:00',v:'980K'},
+    ],
+   }},
+  {id:'angular',n:'Angular',icon:'🔴',cat:'web',c1:'#dd0031',c2:'#c3002f',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'فريمورك Google للمشاريع الكبيرة!',en:'Google\'s framework for enterprise apps!'},
+   vids:{
+    ar:[
+      {id:'htPYk3WHtec',t:'Angular للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'5:00:00',v:'760K'},
+      {id:'3qBXWUpx4n4',t:'Angular - Components والـ Templates',ch:'Codezilla',dur:'35:00',v:'540K'},
+      {id:'Fdf5aTWNqqI',t:'Angular Services و Dependency Injection',ch:'محمد عيسى',dur:'40:00',v:'470K'},
+    ],
+    en:[
+      {id:'htPYk3WHtec',t:'Angular Tutorial for Beginners: Learn Angular',ch:'Traversy Media',dur:'2:00:00',v:'2.1M'},
+      {id:'3qBXWUpx4n4',t:'Angular Crash Course 2024',ch:'Traversy Media',dur:'2:00:00',v:'1.8M'},
+      {id:'Fdf5aTWNqqI',t:'Angular Full Course 2024',ch:'freeCodeCamp',dur:'8:00:00',v:'1.4M'},
+    ],
+   }},
+  {id:'nodejs',n:'Node.js',icon:'🟩',cat:'web',c1:'#68a063',c2:'#3c873a',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'ابني سيرفرات وـ APIs بـ JavaScript!',en:'Build servers and APIs with JavaScript!'},
+   vids:{
+    ar:[
+      {id:'gGSHpJxBR5U',t:'Node.js للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'3:00:00',v:'1.1M'},
+      {id:'fBNz5xF-Kx4',t:'Node.js + Express - بناء API كامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'890K'},
+      {id:'SccSCuHhOw0',t:'Node.js - الـ Socket.io كاملة',ch:'Elzero Web School',dur:'45:00',v:'460K'},
+      {id:'_M7GzmYaNyY',t:'Node.js Authentication - JWT',ch:'Abdelrahman Gamal',dur:'1:30:00',v:'520K'},
+    ],
+    en:[
+      {id:'fBNz5xF-Kx4',t:'Node.js Tutorial for Beginners - Full Course',ch:'Mosh',dur:'1:18:14',v:'6.2M'},
+      {id:'Oe421EPjeBE',t:'Node.js and Express.js - Full Course',ch:'freeCodeCamp',dur:'8:16:47',v:'3.8M'},
+      {id:'enopDX9QyR4',t:'Node.js Crash Course 2024',ch:'Traversy Media',dur:'1:30:00',v:'2.9M'},
+      {id:'_M7GzmYaNyY',t:'JWT Authentication - Node.js',ch:'Web Dev Simplified',dur:'22:00',v:'1.8M'},
+    ],
+   }},
+  {id:'nextjs',n:'Next.js',icon:'▲',cat:'web',c1:'#000000',c2:'#666666',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'فريمورك React للـ SSR والمشاريع الاحترافية!',en:'React framework for production!'},
+   vids:{
+    ar:[
+      {id:'ZVnjOPwW4ZA',t:'Next.js للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'4:00:00',v:'670K'},
+      {id:'843nec-IvW0',t:'Next.js 14 - App Router كاملة',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'540K'},
+    ],
+    en:[
+      {id:'ZVnjOPwW4ZA',t:'Next.js 14 Full Course 2024',ch:'Traversy Media',dur:'1:00:00',v:'2.1M'},
+      {id:'843nec-IvW0',t:'Next.js Tutorial for Beginners',ch:'The Net Ninja',dur:'2:30:00',v:'1.8M'},
+    ],
+   }},
+  {id:'svelte',n:'Svelte',icon:'🔥',cat:'web',c1:'#ff3e00',c2:'#ff914d',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'فريمورك الويب الأسرع والأخف!',en:'The fastest and lightest web framework!'},
+   vids:{
+    ar:[{id:'zojEMedXcmQ',t:'Svelte للمبتدئين - مقدمة كاملة',ch:'Codezilla',dur:'2:00:00',v:'340K'}],
+    en:[{id:'zojEMedXcmQ',t:'Svelte Tutorial for Beginners - Full Course',ch:'The Net Ninja',dur:'3:01:28',v:'1.4M'},{id:'UGBJHYpHPvA',t:'Learn Svelte in 45 Minutes',ch:'Fireship',dur:'45:00',v:'980K'}],
+   }},
+
+  // ── MOBILE ──
+  {id:'flutter',n:'Flutter',icon:'📱',cat:'mobile',c1:'#0175c2',c2:'#13b9fd',lv:{ar:'موبايل',en:'Mobile'},
+   d:{ar:'ابني تطبيقات iOS وAndroid بكود واحد!',en:'Build iOS & Android apps from one codebase!'},
+   vids:{
+    ar:[
+      {id:'D2Xt_qkrBCU',t:'Flutter للمبتدئين - الكورس الكامل',ch:'Wael Abo Hamza',dur:'6:00:00',v:'1.2M'},
+      {id:'1xipg02Wu8s',t:'Dart Language - الكورس الكامل',ch:'Wael Abo Hamza',dur:'3:00:00',v:'890K'},
+      {id:'TTBdDMFNHzQ',t:'Flutter - بناء أول تطبيق حقيقي',ch:'Abdelrahman Gamal',dur:'55:40',v:'980K'},
+      {id:'vafNkTCqVB4',t:'Flutter - State Management كاملة',ch:'محمد عيسى',dur:'50:00',v:'680K'},
+      {id:'R0mYF9Vmzqk',t:'Flutter - Firebase كاملة',ch:'Abdelrahman Gamal',dur:'1:20:00',v:'590K'},
+    ],
+    en:[
+      {id:'VPvVD8t02U8',t:'Flutter Tutorial for Beginners - Full Course',ch:'The Net Ninja',dur:'2:30:00',v:'4.2M'},
+      {id:'IfUjHNeDRJo',t:'Flutter Crash Course for Beginners 2024',ch:'Traversy Media',dur:'1:37:23',v:'2.6M'},
+      {id:'1ukSR1GRtMU',t:'Dart Programming Tutorial - Full Course',ch:'freeCodeCamp',dur:'2:30:44',v:'2.9M'},
+      {id:'sfA3NWDBPZ4',t:'Flutter & Firebase Full Course',ch:'The Net Ninja',dur:'5:00:00',v:'2.1M'},
+    ],
+   }},
+  {id:'kotlin',n:'Kotlin',icon:'🟣',cat:'mobile',c1:'#7f52ff',c2:'#c811e1',lv:{ar:'Android',en:'Android'},
+   d:{ar:'اللغة الرسمية لتطبيقات Android!',en:'The official language for Android development!'},
+   vids:{
+    ar:[
+      {id:'H_oGi8uuDpA',t:'Kotlin للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'4:00:00',v:'780K'},
+      {id:'EExSSotojVI',t:'Android بـ Kotlin - بناء تطبيق كامل',ch:'محمد عيسى',dur:'2:30:00',v:'590K'},
+    ],
+    en:[
+      {id:'H_oGi8uuDpA',t:'Kotlin Tutorial for Beginners: Full Course',ch:'Traversy Media',dur:'2:30:00',v:'2.4M'},
+      {id:'EExSSotojVI',t:'Android Development for Beginners - Full Course',ch:'freeCodeCamp',dur:'11:00:00',v:'3.8M'},
+    ],
+   }},
+  {id:'swift',n:'Swift',icon:'🍎',cat:'mobile',c1:'#f05138',c2:'#ff7043',lv:{ar:'iOS',en:'iOS'},
+   d:{ar:'لغة Apple الرسمية لتطبيقات iPhone وMac!',en:'Apple\'s official language for iOS & Mac!'},
+   vids:{
+    ar:[
+      {id:'comQ1-x2a1Q',t:'Swift للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'560K'},
+    ],
+    en:[
+      {id:'comQ1-x2a1Q',t:'Swift Programming Tutorial for Beginners',ch:'freeCodeCamp',dur:'6:00:00',v:'3.1M'},
+      {id:'n5X_V81OYnQ',t:'iOS Development with Swift - Full Course',ch:'freeCodeCamp',dur:'14:00:00',v:'2.4M'},
+    ],
+   }},
+  {id:'reactnative',n:'React Native',icon:'📲',cat:'mobile',c1:'#61dafb',c2:'#282c34',lv:{ar:'موبايل',en:'Mobile'},
+   d:{ar:'ابني تطبيقات موبايل بـ React!',en:'Build mobile apps with React!'},
+   vids:{
+    ar:[
+      {id:'0-S5a0eXPoc',t:'React Native للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'4:00:00',v:'670K'},
+    ],
+    en:[
+      {id:'0-S5a0eXPoc',t:'React Native Tutorial for Beginners',ch:'Traversy Media',dur:'2:00:00',v:'2.9M'},
+      {id:'obH0Po_Rl54',t:'React Native Crash Course 2024',ch:'Traversy Media',dur:'1:30:00',v:'2.1M'},
+    ],
+   }},
+  {id:'xamarin',n:'Xamarin',icon:'🔷',cat:'mobile',c1:'#3498db',c2:'#2980b9',lv:{ar:'موبايل',en:'Mobile'},
+   d:{ar:'تطبيقات موبايل بـ C# و.NET!',en:'Mobile apps with C# and .NET!'},
+   vids:{
+    ar:[{id:'zvp7wvbycSU',t:'Xamarin للمبتدئين',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'320K'}],
+    en:[{id:'zvp7wvbycSU',t:'Xamarin Tutorial for Beginners',ch:'freeCodeCamp',dur:'3:00:00',v:'1.2M'}],
+   }},
+
+  // ── AI & DATA ──
+  {id:'ml',n:'Machine Learning',icon:'🤖',cat:'ai',c1:'#ff5757',c2:'#ffb300',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'ابني أنظمة ذكاء اصطناعي!',en:'Build AI and machine learning systems!'},
+   vids:{
+    ar:[
+      {id:'Q59X518LNRY',t:'Machine Learning للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'4:00:00',v:'1.4M'},
+      {id:'lNwBCwujR94',t:'تعلم الآلة - الخوارزميات الأساسية',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'890K'},
+      {id:'eI6bBYCXMgI',t:'Neural Networks من الصفر',ch:'محمد عيسى',dur:'2:30:00',v:'760K'},
+    ],
+    en:[
+      {id:'Q59X518LNRY',t:'Machine Learning Course for Beginners',ch:'freeCodeCamp',dur:'9:52:19',v:'7.9M'},
+      {id:'i_LwzRVP7bg',t:'Machine Learning Full Course',ch:'Edureka',dur:'6:54:07',v:'4.2M'},
+      {id:'GwIo3gDZCVQ',t:'Machine Learning Crash Course',ch:'Google',dur:'3:00:00',v:'5.6M'},
+    ],
+   }},
+  {id:'tensorflow',n:'TensorFlow',icon:'🧠',cat:'ai',c1:'#ff6f00',c2:'#ff8f00',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'مكتبة Google للتعلم العميق!',en:'Google\'s deep learning library!'},
+   vids:{
+    ar:[{id:'tPYj3fFJGjk',t:'TensorFlow للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'3:00:00',v:'560K'}],
+    en:[{id:'KNAWp2S3w94',t:'TensorFlow 2.0 Complete Course',ch:'freeCodeCamp',dur:'6:52:08',v:'3.1M'},{id:'tPYj3fFJGjk',t:'TensorFlow Tutorial for Beginners',ch:'Traversy Media',dur:'2:00:00',v:'1.8M'}],
+   }},
+  {id:'pytorch',n:'PyTorch',icon:'🔥',cat:'ai',c1:'#ee4c2c',c2:'#f77f00',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'مكتبة Deep Learning الأشهر في البحث!',en:'Most popular Deep Learning research library!'},
+   vids:{
+    ar:[{id:'Z_ikDlimuhk',t:'PyTorch للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'470K'}],
+    en:[{id:'7eh4d9jykoA',t:'PyTorch Tutorial for Deep Learning',ch:'freeCodeCamp',dur:'9:27:30',v:'2.8M'},{id:'Z_ikDlimuhk',t:'PyTorch Tutorial - Full Course',ch:'Patrick Loeber',dur:'3:00:00',v:'2.1M'}],
+   }},
+  {id:'pandas',n:'Pandas & NumPy',icon:'🐼',cat:'data',c1:'#150458',c2:'#e70488',lv:{ar:'Data',en:'Data'},
+   d:{ar:'تحليل البيانات بـ Python!',en:'Data analysis with Python!'},
+   vids:{
+    ar:[{id:'vmEHCqkBkfA',t:'Pandas للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'430K'}],
+    en:[{id:'vmEHCqkBkfA',t:'Pandas & NumPy Full Course',ch:'freeCodeCamp',dur:'4:00:00',v:'3.4M'},{id:'GPVsHOlRBBI',t:'Pandas Tutorial for Beginners',ch:'Corey Schafer',dur:'1:00:00',v:'2.1M'}],
+   }},
+  {id:'r',n:'R Language',icon:'📊',cat:'data',c1:'#2166ac',c2:'#276dc3',lv:{ar:'Data',en:'Data'},
+   d:{ar:'لغة الإحصاء وتحليل البيانات!',en:'The language of statistics and data!'},
+   vids:{
+    ar:[{id:'_V8eKsto3Ug',t:'R Language للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'280K'}],
+    en:[{id:'_V8eKsto3Ug',t:'R Programming Tutorial - Learn the Basics',ch:'freeCodeCamp',dur:'2:00:00',v:'2.8M'},{id:'ZYdXI1GteDE',t:'R for Data Science Full Course',ch:'freeCodeCamp',dur:'3:00:00',v:'1.9M'}],
+   }},
+  {id:'jupyter',n:'Jupyter & Colab',icon:'📓',cat:'data',c1:'#f37726',c2:'#e89e2e',lv:{ar:'Data',en:'Data'},
+   d:{ar:'بيئة Data Science المفضلة!',en:'The favorite Data Science environment!'},
+   vids:{
+    ar:[{id:'HW29067dh4k',t:'Jupyter Notebook كاملة للمبتدئين',ch:'Codezilla',dur:'1:00:00',v:'240K'}],
+    en:[{id:'HW29067dh4k',t:'Jupyter Notebook Tutorial for Beginners',ch:'Corey Schafer',dur:'30:00',v:'1.4M'},{id:'RLYoEyIHL6A',t:'Google Colab Tutorial',ch:'freeCodeCamp',dur:'1:30:00',v:'980K'}],
+   }},
+
+  // ── DATABASES ──
+  {id:'sql',n:'SQL & MySQL',icon:'🗄️',cat:'db',c1:'#336791',c2:'#0064a5',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'أدار وتعامل مع قواعد البيانات!',en:'Manage and query databases professionally!'},
+   vids:{
+    ar:[
+      {id:'GB3O2L6eFNI',t:'SQL للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'2:30:00',v:'1.7M'},
+      {id:'YHF6Py8Zb1I',t:'SQL - SELECT و WHERE والفلترة',ch:'Elzero Web School',dur:'28:20',v:'1.2M'},
+      {id:'LKijLjFmHHc',t:'SQL - الـ JOINS كاملة',ch:'Codezilla',dur:'35:15',v:'980K'},
+      {id:'qzNIqhWwfj8',t:'MySQL - التثبيت والأساسيات',ch:'محمد عيسى',dur:'30:00',v:'840K'},
+    ],
+    en:[
+      {id:'HXV3zeQKqGY',t:'SQL Tutorial - Full Database Course',ch:'freeCodeCamp',dur:'4:20:37',v:'13M'},
+      {id:'7S_tz1z_5bA',t:'MySQL Tutorial for Beginners - Full',ch:'Mosh',dur:'3:10:20',v:'7.4M'},
+      {id:'9Pzj7Ajk5uQ',t:'SQL Joins Explained',ch:'Socratica',dur:'13:43',v:'2.1M'},
+    ],
+   }},
+  {id:'mongodb',n:'MongoDB',icon:'🍃',cat:'db',c1:'#4db33d',c2:'#13aa52',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'قاعدة بيانات NoSQL الأشهر!',en:'The most popular NoSQL database!'},
+   vids:{
+    ar:[{id:'c2M-rlkkT5o',t:'MongoDB للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'640K'}],
+    en:[{id:'p3qvj9hO_Bo',t:'MongoDB Tutorial for Beginners',ch:'freeCodeCamp',dur:'2:36:26',v:'5.1M'},{id:'c2M-rlkkT5o',t:'MongoDB Crash Course',ch:'Traversy Media',dur:'1:30:00',v:'2.4M'}],
+   }},
+  {id:'postgresql',n:'PostgreSQL',icon:'🐘',cat:'db',c1:'#336791',c2:'#0066cc',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'قاعدة البيانات الأقوى والمفتوحة المصدر!',en:'The most powerful open-source database!'},
+   vids:{
+    ar:[{id:'qw--VYLpxG4',t:'PostgreSQL للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'380K'}],
+    en:[{id:'qpSIO8ZzzFo',t:'PostgreSQL Tutorial for Beginners',ch:'freeCodeCamp',dur:'4:19:11',v:'3.8M'},{id:'qw--VYLpxG4',t:'PostgreSQL Crash Course',ch:'Traversy Media',dur:'1:30:00',v:'1.4M'}],
+   }},
+  {id:'redis',n:'Redis',icon:'🔴',cat:'db',c1:'#dc382d',c2:'#a32222',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'قاعدة بيانات في الذاكرة فائقة السرعة!',en:'In-memory database for ultra-fast performance!'},
+   vids:{
+    ar:[{id:'jgpVtp1MCSE',t:'Redis للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'1:30:00',v:'290K'}],
+    en:[{id:'jgpVtp1MCSE',t:'Redis Crash Course',ch:'Traversy Media',dur:'1:00:00',v:'1.8M'}],
+   }},
+  {id:'firebase',n:'Firebase',icon:'🔥',cat:'db',c1:'#ffca28',c2:'#ff8f00',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'قاعدة بيانات Google للتطبيقات المتحركة!',en:'Google\'s real-time database for apps!'},
+   vids:{
+    ar:[{id:'aN1LnS-OKNs',t:'Firebase للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'560K'}],
+    en:[{id:'aN1LnS-OKNs',t:'Firebase Tutorial for Beginners',ch:'The Net Ninja',dur:'2:00:00',v:'2.1M'},{id:'9kRgVxULbag',t:'Firebase Full Course 2024',ch:'freeCodeCamp',dur:'3:00:00',v:'1.8M'}],
+   }},
+
+  // ── SYSTEMS / GENERAL ──
+  {id:'java',n:'Java',icon:'☕',cat:'sys',c1:'#f89820',c2:'#ea2d2e',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'لغة الأنظمة الكبيرة وتطبيقات Android!',en:'Enterprise apps & Android development!'},
+   vids:{
+    ar:[
+      {id:'nLnFU2U8uGA',t:'Java للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'8:00:00',v:'1.9M'},
+      {id:'zCYtNYB2JF4',t:'Java - OOP البرمجة الكائنية كاملة',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'980K'},
+      {id:'R0mYF9Vmzqk',t:'Java - المصفوفات والـ Collections',ch:'Codezilla',dur:'30:15',v:'760K'},
+    ],
+    en:[
+      {id:'eIrMbAQSU34',t:'Java Tutorial for Beginners - Full Course',ch:'Mosh',dur:'2:30:29',v:'12M'},
+      {id:'grEKMHGYyns',t:'Learn Java in 14 Minutes',ch:'Alex Lee',dur:'14:09',v:'4.8M'},
+      {id:'Qgl81N183Qw',t:'Java OOP - Full Tutorial',ch:'Derek Banas',dur:'1:30:00',v:'2.1M'},
+    ],
+   }},
+  {id:'cpp',n:'C++',icon:'⚙️',cat:'sys',c1:'#004482',c2:'#0099ff',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'لغة الأداء العالي — ألعاب وأنظمة!',en:'High performance — games and systems!'},
+   vids:{
+    ar:[
+      {id:'_wGVX0HhiBM',t:'C++ للمبتدئين - الكورس الكامل',ch:'محمد عيسى',dur:'5:00:00',v:'1.4M'},
+      {id:'JM6O3kRGTnI',t:'C++ - المؤشرات Pointers كاملة',ch:'Abdelrahman Gamal',dur:'45:30',v:'890K'},
+      {id:'JLJuuqZrpXA',t:'C++ - OOP كاملة',ch:'محمد عيسى',dur:'1:30:00',v:'780K'},
+    ],
+    en:[
+      {id:'vLnPwxZdW4Y',t:'C++ Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'4:01:30',v:'9.6M'},
+      {id:'GQp1zzTwrIg',t:'C++ Full Course for Beginners',ch:'Bro Code',dur:'5:58:10',v:'6.8M'},
+      {id:'8jLOx1hD3_o',t:'C++ Pointers Explained',ch:'The Cherno',dur:'26:30',v:'2.4M'},
+    ],
+   }},
+  {id:'c',n:'C Language',icon:'🔵',cat:'sys',c1:'#a8b9cc',c2:'#005f87',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'أم لغات البرمجة — الأساس الحقيقي!',en:'The mother of all programming languages!'},
+   vids:{
+    ar:[{id:'mQ9iBd1LGVY',t:'C Language للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'6:00:00',v:'1.1M'}],
+    en:[{id:'KJgsSFOSQv0',t:'C Programming Tutorial for Beginners',ch:'freeCodeCamp',dur:'3:46:13',v:'8.4M'},{id:'mQ9iBd1LGVY',t:'C Full Course',ch:'Bro Code',dur:'4:00:00',v:'3.1M'}],
+   }},
+  {id:'csharp',n:'C#',icon:'🔷',cat:'game',c1:'#9b4f96',c2:'#68217a',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'لغة Microsoft — Unity والـ .NET!',en:'Microsoft\'s language — Unity & .NET!'},
+   vids:{
+    ar:[{id:'GhQdlIFylQ8',t:'C# للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'5:00:00',v:'870K'}],
+    en:[{id:'GhQdlIFylQ8',t:'C# Tutorial - Full Course for Beginners',ch:'freeCodeCamp',dur:'4:31:09',v:'6.1M'},{id:'M5ugY7fWydE',t:'C# Full Course for Beginners',ch:'Bro Code',dur:'4:30:00',v:'3.8M'}],
+   }},
+  {id:'go',n:'Go (Golang)',icon:'🐹',cat:'sys',c1:'#00acd7',c2:'#007d9c',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'لغة Google السريعة للسيرفرات!',en:'Google\'s fast language for servers!'},
+   vids:{
+    ar:[{id:'YS4e4q9oBaU',t:'Go Language للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'490K'}],
+    en:[{id:'YS4e4q9oBaU',t:'Learn Go Programming - Golang Tutorial for Beginners',ch:'freeCodeCamp',dur:'6:39:58',v:'3.8M'},{id:'un6ZyFkL374',t:'Go Programming in 100 Seconds',ch:'Fireship',dur:'2:00',v:'1.2M'}],
+   }},
+  {id:'rust',n:'Rust',icon:'🦀',cat:'sys',c1:'#a72145',c2:'#ce422b',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'اللغة الأمنة والسريعة للمستقبل!',en:'The safe & fast language of the future!'},
+   vids:{
+    ar:[{id:'T_KrYLW4jw8',t:'Rust للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'4:00:00',v:'380K'}],
+    en:[{id:'BpPEoZW5IcY',t:'Rust Tutorial Full Course',ch:'Derek Banas',dur:'3:00:00',v:'2.1M'},{id:'T_KrYLW4jw8',t:'Rust Programming Tutorial',ch:'freeCodeCamp',dur:'14:00:00',v:'1.8M'}],
+   }},
+  {id:'php',n:'PHP',icon:'🐘',cat:'web',c1:'#777bb4',c2:'#4f3bd0',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'لغة الخوادم الأشهر — WordPress وغيره!',en:'The most used server language — WordPress!'},
+   vids:{
+    ar:[
+      {id:'1SnPKhH0qWM',t:'PHP للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'5:00:00',v:'1.3M'},
+      {id:'dQw4w9WgXcQ',t:'PHP مع MySQL - مشروع كامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'780K'},
+    ],
+    en:[
+      {id:'OK_JCtrrv-c',t:'PHP Tutorial for Beginners - Full Course',ch:'Traversy Media',dur:'6:52:00',v:'4.2M'},
+      {id:'1SnPKhH0qWM',t:'PHP Programming Language Tutorial - Full',ch:'freeCodeCamp',dur:'4:36:41',v:'3.1M'},
+    ],
+   }},
+  {id:'ruby',n:'Ruby',icon:'💎',cat:'web',c1:'#cc342d',c2:'#9b111e',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'لغة Rails — سريعة في التطوير!',en:'Rails language — rapid web development!'},
+   vids:{
+    ar:[{id:'t_ispmWmdjY',t:'Ruby للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'340K'}],
+    en:[{id:'t_ispmWmdjY',t:'Ruby Programming Language - Full Course',ch:'freeCodeCamp',dur:'4:01:33',v:'2.4M'},{id:'8wZ2ZD--VTk',t:'Ruby on Rails Crash Course',ch:'Traversy Media',dur:'1:40:00',v:'1.4M'}],
+   }},
+  {id:'scala',n:'Scala',icon:'🔴',cat:'sys',c1:'#dc322f',c2:'#002b36',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'لغة JVM لـ Big Data والأنظمة الكبيرة!',en:'JVM language for Big Data and large systems!'},
+   vids:{
+    ar:[{id:'DzFt0YkZo8M',t:'Scala للمبتدئين - مقدمة',ch:'Codezilla',dur:'2:00:00',v:'180K'}],
+    en:[{id:'DzFt0YkZo8M',t:'Scala Tutorial Full Course',ch:'Derek Banas',dur:'2:00:00',v:'980K'},{id:'iLHmSBX_YMQ',t:'Learn Scala from Scratch',ch:'Alvin Alexander',dur:'3:00:00',v:'780K'}],
+   }},
+  {id:'perl',n:'Perl',icon:'🐪',cat:'sys',c1:'#39457e',c2:'#0073a1',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'لغة النصوص والـ Scripting القوية!',en:'Powerful scripting and text processing!'},
+   vids:{
+    ar:[{id:'YVj_n1aVAJo',t:'Perl للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'120K'}],
+    en:[{id:'YVj_n1aVAJo',t:'Perl Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'3:00:00',v:'780K'}],
+   }},
+
+  // ── GAME DEV ──
+  {id:'unity',n:'Unity',icon:'🎮',cat:'game',c1:'#222c37',c2:'#000000',lv:{ar:'ألعاب',en:'Game Dev'},
+   d:{ar:'أشهر محرك ألعاب في العالم!',en:'World\'s most popular game engine!'},
+   vids:{
+    ar:[{id:'XtQMytORBmM',t:'Unity للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'5:00:00',v:'870K'}],
+    en:[{id:'XtQMytORBmM',t:'Unity Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'7:54:00',v:'4.2M'},{id:'gB1F9G0JXOo',t:'Unity Beginner Tutorial 2024',ch:'Brackeys',dur:'1:00:00',v:'5.8M'}],
+   }},
+  {id:'unreal',n:'Unreal Engine',icon:'🎯',cat:'game',c1:'#0e1128',c2:'#1f4f87',lv:{ar:'ألعاب',en:'Game Dev'},
+   d:{ar:'محرك الألعاب الأقوى للـ AAA Games!',en:'Most powerful engine for AAA games!'},
+   vids:{
+    ar:[{id:'k-zMkzmduqI',t:'Unreal Engine للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'4:00:00',v:'590K'}],
+    en:[{id:'k-zMkzmduqI',t:'Unreal Engine 5 Tutorial for Beginners',ch:'freeCodeCamp',dur:'5:00:00',v:'3.1M'},{id:'gQmiqmxJMtA',t:'Unreal Engine 5 Full Course',ch:'Traversy Media',dur:'2:30:00',v:'1.8M'}],
+   }},
+  {id:'godot',n:'Godot',icon:'🤖',cat:'game',c1:'#478cbf',c2:'#3d8eb9',lv:{ar:'ألعاب',en:'Game Dev'},
+   d:{ar:'محرك ألعاب مجاني ومفتوح المصدر!',en:'Free and open-source game engine!'},
+   vids:{
+    ar:[{id:'VeCrE-ge8xM',t:'Godot للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'3:00:00',v:'320K'}],
+    en:[{id:'VeCrE-ge8xM',t:'Godot Tutorial for Beginners',ch:'The Net Ninja',dur:'2:30:00',v:'1.4M'},{id:'e1zJS31tr88',t:'Learn Godot - Full Game Dev Course',ch:'freeCodeCamp',dur:'5:00:00',v:'1.1M'}],
+   }},
+  {id:'pygame',n:'Pygame',icon:'🕹️',cat:'game',c1:'#f7c948',c2:'#e2b800',lv:{ar:'مبتدئ',en:'Beginner'},
+   d:{ar:'ابني ألعاب بسيطة بـ Python!',en:'Build simple games with Python!'},
+   vids:{
+    ar:[{id:'AY9MnQ4x3zk',t:'Pygame للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'270K'}],
+    en:[{id:'AY9MnQ4x3zk',t:'Pygame Tutorial for Beginners',ch:'Tech With Tim',dur:'3:00:00',v:'1.8M'}],
+   }},
+
+  // ── DEVOPS & CLOUD ──
+  {id:'docker',n:'Docker',icon:'🐳',cat:'sys',c1:'#0db7ed',c2:'#2496ed',lv:{ar:'ديفوبس',en:'DevOps'},
+   d:{ar:'Containerize تطبيقاتك باحترافية!',en:'Containerize your applications like a pro!'},
+   vids:{
+    ar:[{id:'_dfLOzuIg2o',t:'Docker للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:30:00',v:'670K'}],
+    en:[{id:'pTFZFxd5V2Q',t:'Docker Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'2:10:25',v:'4.8M'},{id:'_dfLOzuIg2o',t:'Docker Crash Course',ch:'Traversy Media',dur:'1:30:00',v:'2.1M'}],
+   }},
+  {id:'kubernetes',n:'Kubernetes',icon:'⚓',cat:'sys',c1:'#326ce5',c2:'#0f4593',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'إدارة الـ Containers على نطاق واسع!',en:'Container orchestration at scale!'},
+   vids:{
+    ar:[{id:'d6WC5n9G_sM',t:'Kubernetes للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'3:00:00',v:'380K'}],
+    en:[{id:'d6WC5n9G_sM',t:'Kubernetes Tutorial for Beginners',ch:'TechWorld with Nana',dur:'3:30:00',v:'3.4M'}],
+   }},
+  {id:'aws',n:'AWS Cloud',icon:'☁️',cat:'sys',c1:'#ff9900',c2:'#232f3e',lv:{ar:'كلاود',en:'Cloud'},
+   d:{ar:'أكبر منصة كلاود في العالم!',en:'The world\'s largest cloud platform!'},
+   vids:{
+    ar:[{id:'tDhoNt_y0RA',t:'AWS للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'560K'}],
+    en:[{id:'tDhoNt_y0RA',t:'AWS Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'5:27:14',v:'4.2M'},{id:'ulprqHHWlng',t:'AWS Certified Cloud Practitioner',ch:'freeCodeCamp',dur:'13:00:00',v:'3.8M'}],
+   }},
+  {id:'git',n:'Git & GitHub',icon:'🐙',cat:'sys',c1:'#f05032',c2:'#333333',lv:{ar:'أساسي',en:'Essential'},
+   d:{ar:'إدارة الكود والتعاون مع الفريق!',en:'Code versioning and team collaboration!'},
+   vids:{
+    ar:[{id:'Q6G-J54vgKc',t:'Git و GitHub للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'1:30:00',v:'1.8M'}],
+    en:[{id:'Q6G-J54vgKc',t:'Git and GitHub for Beginners - Crash Course',ch:'freeCodeCamp',dur:'1:08:08',v:'5.6M'},{id:'RGOj5yH7evk',t:'Git Tutorial for Beginners',ch:'Traversy Media',dur:'32:41',v:'3.4M'}],
+   }},
+  {id:'linux',n:'Linux',icon:'🐧',cat:'sys',c1:'#fcc624',c2:'#000000',lv:{ar:'أساسي',en:'Essential'},
+   d:{ar:'نظام التشغيل للمطورين والـ Servers!',en:'The OS for developers and servers!'},
+   vids:{
+    ar:[{id:'ROjZy1WbCIA',t:'Linux للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'980K'}],
+    en:[{id:'ROjZy1WbCIA',t:'Linux Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'5:21:33',v:'3.8M'},{id:'ZtqBQ68cfJc',t:'Linux Command Line Full Tutorial',ch:'Traversy Media',dur:'1:00:00',v:'2.1M'}],
+   }},
+
+  // ── CYBERSECURITY ──
+  {id:'cyber',n:'Cybersecurity',icon:'🔒',cat:'sys',c1:'#00ff88',c2:'#006633',lv:{ar:'أمن سيبراني',en:'Cybersecurity'},
+   d:{ar:'احمِ الأنظمة واكتشف الثغرات!',en:'Protect systems and find vulnerabilities!'},
+   vids:{
+    ar:[{id:'inWWhr5tnEA',t:'الأمن السيبراني للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'4:00:00',v:'780K'}],
+    en:[{id:'inWWhr5tnEA',t:'Cybersecurity Full Course for Beginners',ch:'freeCodeCamp',dur:'12:00:00',v:'4.2M'}],
+   }},
+  {id:'ethical',n:'Ethical Hacking',icon:'🕵️',cat:'sys',c1:'#ff3333',c2:'#990000',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'تعلم الـ Penetration Testing القانوني!',en:'Learn legal penetration testing!'},
+   vids:{
+    ar:[{id:'3Kq1MIfTWCE',t:'Ethical Hacking للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'5:00:00',v:'640K'}],
+    en:[{id:'3Kq1MIfTWCE',t:'Ethical Hacking Full Course - Beginner to Advanced',ch:'freeCodeCamp',dur:'15:00:00',v:'5.8M'}],
+   }},
+
+  // ── MORE LANGUAGES ──
+  {id:'typescript',n:'TypeScript',icon:'🔷',cat:'web',c1:'#3178c6',c2:'#235a97',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'JavaScript مع Type Safety!',en:'JavaScript with Type Safety!'},
+   vids:{
+    ar:[{id:'BwuLxPH8IDs',t:'TypeScript للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'3:00:00',v:'780K'}],
+    en:[{id:'BwuLxPH8IDs',t:'TypeScript Tutorial for Beginners',ch:'Traversy Media',dur:'1:30:00',v:'3.4M'},{id:'d56mG7DezGs',t:'TypeScript Full Course 2024',ch:'Dave Gray',dur:'8:00:00',v:'2.1M'}],
+   }},
+  {id:'graphql',n:'GraphQL',icon:'🔮',cat:'web',c1:'#e10098',c2:'#9b006b',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'API الجديل بديل REST!',en:'The modern alternative to REST APIs!'},
+   vids:{
+    ar:[{id:'ed8SHL3nKZg',t:'GraphQL للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'380K'}],
+    en:[{id:'ed8SHL3nKZg',t:'GraphQL Tutorial for Beginners',ch:'Traversy Media',dur:'1:00:00',v:'2.1M'}],
+   }},
+  {id:'sass',n:'Sass & SCSS',icon:'💅',cat:'web',c1:'#cc6699',c2:'#9b1c6d',lv:{ar:'الويب',en:'Web'},
+   d:{ar:'CSS متقدمة مع Variables والـ Mixins!',en:'Advanced CSS with variables and mixins!'},
+   vids:{
+    ar:[{id:'Nu5HOK995xM',t:'Sass للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'1:30:00',v:'560K'}],
+    en:[{id:'Nu5HOK995xM',t:'Sass Tutorial for the Web',ch:'The Net Ninja',dur:'1:00:00',v:'1.4M'}],
+   }},
+  {id:'tailwind',n:'Tailwind CSS',icon:'🌊',cat:'web',c1:'#38bdf8',c2:'#0ea5e9',lv:{ar:'الويب',en:'Web'},
+   d:{ar:'أسرع طريقة لتصميم احترافي!',en:'The fastest way to beautiful design!'},
+   vids:{
+    ar:[{id:'X7XbjwD6fgY',t:'Tailwind CSS للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'2:00:00',v:'670K'}],
+    en:[{id:'dFgzHOX84xQ',t:'Tailwind CSS Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'4:19:27',v:'2.8M'}],
+   }},
+  {id:'bootstrap',n:'Bootstrap',icon:'🅱️',cat:'web',c1:'#7952b3',c2:'#563d7c',lv:{ar:'مبتدئ',en:'Beginner'},
+   d:{ar:'أشهر فريمورك CSS في التاريخ!',en:'World\'s most popular CSS framework!'},
+   vids:{
+    ar:[{id:'vAE8dZa4k5M',t:'Bootstrap 5 للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'2:30:00',v:'890K'}],
+    en:[{id:'JyvFFr3sqYY',t:'Bootstrap 5 Tutorial for Beginners',ch:'Traversy Media',dur:'1:30:00',v:'3.1M'}],
+   }},
+  {id:'haskell',n:'Haskell',icon:'λ',cat:'sys',c1:'#5e5086',c2:'#3d3060',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'البرمجة الوظيفية الخالصة!',en:'Pure functional programming!'},
+   vids:{
+    ar:[{id:'02_H3LjqMr8',t:'Haskell للمبتدئين - مقدمة',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'120K'}],
+    en:[{id:'02_H3LjqMr8',t:'Haskell Tutorial for Beginners',ch:'freeCodeCamp',dur:'3:00:00',v:'980K'}],
+   }},
+  {id:'elixir',n:'Elixir',icon:'💧',cat:'sys',c1:'#4b2077',c2:'#6e4398',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'لغة Phoenix لأنظمة موزعة قوية!',en:'Phoenix language for distributed systems!'},
+   vids:{
+    ar:[{id:'R8CeZazrDHo',t:'Elixir للمبتدئين - مقدمة',ch:'Codezilla',dur:'1:30:00',v:'90K'}],
+    en:[{id:'R8CeZazrDHo',t:'Elixir Tutorial for Beginners',ch:'Traversy Media',dur:'1:30:00',v:'780K'}],
+   }},
+  {id:'clojure',n:'Clojure',icon:'🔄',cat:'sys',c1:'#5881d8',c2:'#3b5bdb',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'Lisp على JVM!',en:'Lisp for the JVM!'},
+   vids:{
+    ar:[{id:'9A9qsaZZefw',t:'Clojure مقدمة للمبتدئين',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'80K'}],
+    en:[{id:'9A9qsaZZefw',t:'Clojure Tutorial for Beginners',ch:'Derek Banas',dur:'1:30:00',v:'560K'}],
+   }},
+  {id:'fsharp',n:'F#',icon:'🎵',cat:'sys',c1:'#378bba',c2:'#1a5276',lv:{ar:'متقدم',en:'Advanced'},
+   d:{ar:'برمجة وظيفية على .NET!',en:'Functional programming on .NET!'},
+   vids:{
+    ar:[{id:'c7eNDJN758U',t:'F# مقدمة للمبتدئين',ch:'Codezilla',dur:'1:30:00',v:'70K'}],
+    en:[{id:'c7eNDJN758U',t:'F# Tutorial for Beginners',ch:'freeCodeCamp',dur:'2:00:00',v:'480K'}],
+   }},
+  {id:'lua',n:'Lua',icon:'🌙',cat:'game',c1:'#000080',c2:'#00008b',lv:{ar:'ألعاب',en:'Games'},
+   d:{ar:'لغة Roblox والألعاب الخفيفة!',en:'The language of Roblox and game scripting!'},
+   vids:{
+    ar:[{id:'iMacxZQMPXs',t:'Lua للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'180K'}],
+    en:[{id:'iMacxZQMPXs',t:'Lua Programming Tutorial for Beginners',ch:'freeCodeCamp',dur:'3:00:00',v:'1.2M'}],
+   }},
+  {id:'matlab',n:'MATLAB',icon:'📐',cat:'data',c1:'#0076a8',c2:'#e16d00',lv:{ar:'Data',en:'Data'},
+   d:{ar:'لغة الهندسة والرياضيات والعلوم!',en:'The language of engineering and science!'},
+   vids:{
+    ar:[{id:'7f50sQYjNRA',t:'MATLAB للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'340K'}],
+    en:[{id:'7f50sQYjNRA',t:'MATLAB Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'4:00:00',v:'2.1M'}],
+   }},
+  {id:'julia',n:'Julia',icon:'🔴',cat:'data',c1:'#9558b2',c2:'#4063d8',lv:{ar:'Data',en:'Data'},
+   d:{ar:'لغة Data Science الأسرع!',en:'The fastest Data Science language!'},
+   vids:{
+    ar:[{id:'sE67bP2T_bg',t:'Julia للمبتدئين - مقدمة',ch:'Codezilla',dur:'2:00:00',v:'140K'}],
+    en:[{id:'sE67bP2T_bg',t:'Julia Programming Tutorial for Beginners',ch:'freeCodeCamp',dur:'4:26:39',v:'1.1M'}],
+   }},
+  {id:'solidity',n:'Solidity',icon:'🔗',cat:'sys',c1:'#363636',c2:'#627eea',lv:{ar:'بلوكشين',en:'Blockchain'},
+   d:{ar:'ابني Smart Contracts على Ethereum!',en:'Build Smart Contracts on Ethereum!'},
+   vids:{
+    ar:[{id:'M576WGiDBdQ',t:'Solidity للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'3:00:00',v:'290K'}],
+    en:[{id:'M576WGiDBdQ',t:'Solidity Tutorial for Beginners',ch:'freeCodeCamp',dur:'7:00:00',v:'2.8M'},{id:'gyMwXuJrbJQ',t:'Blockchain & Solidity Full Course',ch:'Patrick Collins',dur:'32:00:00',v:'3.4M'}],
+   }},
+  {id:'assembly',n:'Assembly',icon:'🔩',cat:'sys',c1:'#6e4c1e',c2:'#4a3000',lv:{ar:'متقدم جداً',en:'Expert'},
+   d:{ar:'أقرب لغة للـ Hardware!',en:'The language closest to hardware!'},
+   vids:{
+    ar:[{id:'ViNgs_-YfGw',t:'Assembly للمبتدئين - مقدمة',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'190K'}],
+    en:[{id:'ViNgs_-YfGw',t:'Assembly Language Tutorial',ch:'freeCodeCamp',dur:'2:00:00',v:'1.4M'}],
+   }},
+  {id:'bash',n:'Bash Scripting',icon:'📜',cat:'sys',c1:'#4eaa25',c2:'#2d7b14',lv:{ar:'أساسي',en:'Essential'},
+   d:{ar:'أتمتة المهام بـ Linux Scripting!',en:'Automate tasks with Linux scripting!'},
+   vids:{
+    ar:[{id:'e7BufAVwDiM',t:'Bash Scripting للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'380K'}],
+    en:[{id:'e7BufAVwDiM',t:'Bash Scripting Tutorial for Beginners',ch:'freeCodeCamp',dur:'5:30:00',v:'3.1M'}],
+   }},
+  {id:'powershell',n:'PowerShell',icon:'💙',cat:'sys',c1:'#012456',c2:'#012456',lv:{ar:'أنظمة',en:'Systems'},
+   d:{ar:'أتمتة Windows والـ DevOps!',en:'Automate Windows and DevOps tasks!'},
+   vids:{
+    ar:[{id:'UVUd9_k9C6A',t:'PowerShell للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'210K'}],
+    en:[{id:'UVUd9_k9C6A',t:'PowerShell Tutorial for Beginners',ch:'freeCodeCamp',dur:'3:00:00',v:'1.8M'}],
+   }},
+  {id:'vba',n:'VBA / Excel',icon:'📊',cat:'data',c1:'#1d6f42',c2:'#107c41',lv:{ar:'مبتدئ',en:'Beginner'},
+   d:{ar:'أتمتة Excel والتقارير بسهولة!',en:'Automate Excel and reports easily!'},
+   vids:{
+    ar:[{id:'KHO-sVB_Nw4',t:'VBA و Excel Macro للمبتدئين',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'420K'}],
+    en:[{id:'KHO-sVB_Nw4',t:'Excel VBA Tutorial for Beginners',ch:'freeCodeCamp',dur:'4:00:00',v:'2.4M'}],
+   }},
+  {id:'arduino',n:'Arduino',icon:'🔌',cat:'sys',c1:'#00979d',c2:'#00797e',lv:{ar:'إلكترونيات',en:'Electronics'},
+   d:{ar:'ابني مشاريع إلكترونية وـ IoT!',en:'Build electronics and IoT projects!'},
+   vids:{
+    ar:[{id:'BLrHTHUjPuw',t:'Arduino للمبتدئين - الكورس الكامل',ch:'محمد عيسى',dur:'3:00:00',v:'760K'}],
+    en:[{id:'BLrHTHUjPuw',t:'Arduino Tutorial for Beginners - Full Course',ch:'freeCodeCamp',dur:'5:00:00',v:'3.8M'}],
+   }},
+  {id:'raspberry',n:'Raspberry Pi',icon:'🍓',cat:'sys',c1:'#c7053d',c2:'#a00030',lv:{ar:'إلكترونيات',en:'Electronics'},
+   d:{ar:'حاسوب صغير لمشاريع IoT وـ Linux!',en:'Mini computer for IoT and Linux projects!'},
+   vids:{
+    ar:[{id:'RpseX2ylEuw',t:'Raspberry Pi للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'340K'}],
+    en:[{id:'RpseX2ylEuw',t:'Raspberry Pi Full Course',ch:'freeCodeCamp',dur:'3:00:00',v:'1.4M'}],
+   }},
+  {id:'selenium',n:'Selenium',icon:'🧪',cat:'sys',c1:'#00b400',c2:'#007900',lv:{ar:'Testing',en:'Testing'},
+   d:{ar:'أتمتة اختبار المواقع!',en:'Automate website testing!'},
+   vids:{
+    ar:[{id:'aqaHROOafvA',t:'Selenium للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'2:00:00',v:'280K'}],
+    en:[{id:'aqaHROOafvA',t:'Selenium Python Tutorial for Beginners',ch:'freeCodeCamp',dur:'3:00:00',v:'1.8M'}],
+   }},
+  {id:'django',n:'Django',icon:'🎸',cat:'web',c1:'#092e20',c2:'#0c4b33',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'فريمورك Python الأقوى للويب!',en:'Python\'s most powerful web framework!'},
+   vids:{
+    ar:[{id:'rHux0gMZ3Eg',t:'Django للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'4:00:00',v:'690K'}],
+    en:[{id:'rHux0gMZ3Eg',t:'Python Django Tutorial for Beginners',ch:'Traversy Media',dur:'2:00:00',v:'3.4M'},{id:'F5mRW0jo-U4',t:'Django Full Course - Build a Website',ch:'freeCodeCamp',dur:'10:00:00',v:'2.8M'}],
+   }},
+  {id:'flask',n:'Flask',icon:'🧪',cat:'web',c1:'#000000',c2:'#444444',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'Microframework Python خفيف وسريع!',en:'Lightweight Python web microframework!'},
+   vids:{
+    ar:[{id:'mqhxxeeTbu0',t:'Flask للمبتدئين - الكورس الكامل',ch:'Codezilla',dur:'3:00:00',v:'480K'}],
+    en:[{id:'mqhxxeeTbu0',t:'Python Flask Tutorial for Beginners',ch:'Traversy Media',dur:'1:30:00',v:'2.1M'},{id:'Qr4QMBUPnVU',t:'Flask Full Course 2024',ch:'freeCodeCamp',dur:'6:00:00',v:'1.8M'}],
+   }},
+  {id:'fastapi',n:'FastAPI',icon:'⚡',cat:'web',c1:'#009688',c2:'#00695c',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'أسرع فريمورك Python لـ APIs!',en:'The fastest Python framework for APIs!'},
+   vids:{
+    ar:[{id:'0rs9UuEW-C4',t:'FastAPI للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'320K'}],
+    en:[{id:'0rs9UuEW-C4',t:'FastAPI Tutorial - Build APIs with Python',ch:'freeCodeCamp',dur:'7:18:37',v:'2.4M'}],
+   }},
+  {id:'spring',n:'Spring Boot',icon:'🍃',cat:'web',c1:'#6db33f',c2:'#4a8e26',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'فريمورك Java للـ Enterprise APIs!',en:'Java framework for enterprise APIs!'},
+   vids:{
+    ar:[{id:'9SGDpanrc8U',t:'Spring Boot للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'4:00:00',v:'420K'}],
+    en:[{id:'9SGDpanrc8U',t:'Spring Boot Tutorial for Beginners',ch:'Amigoscode',dur:'3:00:00',v:'3.1M'}],
+   }},
+  {id:'dotnet',n:'.NET / ASP.NET',icon:'🔵',cat:'web',c1:'#512bd4',c2:'#3b2197',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'فريمورك Microsoft الأقوى!',en:'Microsoft\'s most powerful framework!'},
+   vids:{
+    ar:[{id:'4IgC2-TSgFU',t:'.NET للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'4:00:00',v:'380K'}],
+    en:[{id:'4IgC2-TSgFU',t:'ASP.NET Core Tutorial for Beginners',ch:'IAmTimCorey',dur:'3:00:00',v:'2.1M'}],
+   }},
+  {id:'laravel',n:'Laravel',icon:'🔴',cat:'web',c1:'#ff2d20',c2:'#cc1000',lv:{ar:'متوسط',en:'Intermediate'},
+   d:{ar:'أقوى فريمورك PHP!',en:'The most powerful PHP framework!'},
+   vids:{
+    ar:[{id:'MYyJ4PuL4pY',t:'Laravel للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'5:00:00',v:'680K'}],
+    en:[{id:'MYyJ4PuL4pY',t:'Laravel Tutorial for Beginners',ch:'Traversy Media',dur:'4:00:00',v:'2.8M'}],
+   }},
+  {id:'wordpress',n:'WordPress',icon:'🔵',cat:'web',c1:'#21759b',c2:'#0073aa',lv:{ar:'مبتدئ',en:'Beginner'},
+   d:{ar:'أسهل طريقة لعمل موقع احترافي!',en:'Easiest way to build a professional website!'},
+   vids:{
+    ar:[{id:'O79pJ7qXwoE',t:'WordPress للمبتدئين - الكورس الكامل',ch:'Elzero Web School',dur:'3:00:00',v:'1.2M'}],
+    en:[{id:'O79pJ7qXwoE',t:'WordPress Tutorial for Beginners',ch:'Traversy Media',dur:'1:30:00',v:'3.4M'}],
+   }},
+  {id:'shopify',n:'Shopify Dev',icon:'🛒',cat:'web',c1:'#96bf48',c2:'#5c8e1a',lv:{ar:'تجارة إلكترونية',en:'E-Commerce'},
+   d:{ar:'ابني متاجر إلكترونية احترافية!',en:'Build professional e-commerce stores!'},
+   vids:{
+    ar:[{id:'_Lb4gNFhKh0',t:'Shopify للمبتدئين - الكورس الكامل',ch:'Abdelrahman Gamal',dur:'2:00:00',v:'240K'}],
+    en:[{id:'_Lb4gNFhKh0',t:'Shopify Tutorial for Beginners',ch:'Traversy Media',dur:'1:30:00',v:'1.8M'}],
+   }},
+];
+
+// ════════════════════════════════════════════
+//  QUIZ QUESTIONS PER LANG
+// ════════════════════════════════════════════
+function genQ(id) {
+  const banks = {
+    python:[
+      {t:'mcq',q:{ar:'إيه ناتج: print(2**3)',en:'What is the output: print(2**3)'},o:{ar:['6','8','9','Error'],en:['6','8','9','Error']},a:1,exp:{ar:'** تعني الأس. 2**3 = 8',en:'** means exponentiation. 2**3 = 8'}},
+      {t:'tf',q:{ar:'Python لغة مفسرة (interpreted)',en:'Python is an interpreted language'},a:true,exp:{ar:'صح! Python بتتنفذ سطر بسطر بدون compile',en:'Correct! Python runs line by line without compiling'}},
+      {t:'fill',q:{ar:'أكمل لطباعة نص',en:'Complete to print text'},code:'print(______)',a:'"Hello"',exp:{ar:'النص بين علامات تنصيص',en:'Text goes in quotes'}},
+      {t:'mcq',q:{ar:'إيه نوع: name = "Ahmed"',en:'What type is: name = "Ahmed"'},o:{ar:['int','float','str','bool'],en:['int','float','str','bool']},a:2,exp:{ar:'النصوص نوعها str',en:'Text values are str type'}},
+      {t:'tf',q:{ar:'range(5) تعطي 5 أرقام من 1 لـ 5',en:'range(5) gives 5 numbers from 1 to 5'},a:false,exp:{ar:'range(5) = 0,1,2,3,4 وليس 1 لـ 5',en:'range(5) = 0,1,2,3,4 not 1 to 5'}},
+    ],
+    js:[
+      {t:'mcq',q:{ar:'إيه ناتج: typeof null',en:'What is: typeof null'},o:{ar:['"null"','"object"','"undefined"','"void"'],en:['"null"','"object"','"undefined"','"void"']},a:1,exp:{ar:'typeof null = "object" - ده bug معروف في JS!',en:'typeof null = "object" - this is a famous JS bug!'}},
+      {t:'tf',q:{ar:'=== تقارن القيمة والنوع معاً',en:'=== compares both value and type'},a:true,exp:{ar:'صح! === مقارنة صارمة بدون type coercion',en:'Correct! === is strict equality with no type coercion'}},
+      {t:'fill',q:{ar:'أكمل لإضافة لآخر مصفوفة',en:'Complete to add to end of array'},code:'arr.______(item)',a:'push',exp:{ar:'push() يضيف في الآخر',en:'push() adds to the end'}},
+      {t:'mcq',q:{ar:'إيه الناتج: "5" + 3',en:'What is the result: "5" + 3'},o:{ar:['8','"53"','53','Error'],en:['8','"53"','53','Error']},a:2,exp:{ar:'JS تعمل String concatenation لما بتجمع نص ورقم',en:'JS performs string concatenation when mixing string and number'}},
+      {t:'tf',q:{ar:'let يسمح بإعادة التعريف في نفس الـ scope',en:'let allows re-declaration in the same scope'},a:false,exp:{ar:'غلط! let لا تسمح بإعادة تعريف نفس المتغير',en:'Wrong! let does not allow re-declaration in the same scope'}},
+    ],
+    default:[
+      {t:'mcq',q:{ar:'ما هو الـ Algorithm؟',en:'What is an Algorithm?'},o:{ar:['لغة برمجة','خطوات لحل مشكلة','قاعدة بيانات','برنامج'],en:['Programming language','Steps to solve a problem','Database','Program']},a:1,exp:{ar:'الـ Algorithm = خطوات منطقية لحل مشكلة',en:'An Algorithm = logical steps to solve a problem'}},
+      {t:'tf',q:{ar:'البرمجة مهارة يمكن تعلمها لأي شخص',en:'Programming is a skill anyone can learn'},a:true,exp:{ar:'بالتأكيد! مع الممارسة والصبر يمكن لأي شخص تعلم البرمجة',en:'Absolutely! With practice and patience, anyone can learn programming'}},
+      {t:'fill',q:{ar:'أكمل: ما هي وحدة تخزين الكود؟',en:'Complete: what stores code and data?'},code:'x = ___',a:'5',exp:{ar:'المتغير يخزن البيانات',en:'Variables store data'}},
+      {t:'mcq',q:{ar:'ما هو الـ Bug؟',en:'What is a Bug?'},o:{ar:['حشرة حقيقية','خطأ في الكود','لغة برمجة','نوع من الـ Database'],en:['Real insect','Error in code','Programming language','Type of Database']},a:1,exp:{ar:'Bug = خطأ في الكود. إصلاحه يسمى Debugging',en:'Bug = error in code. Fixing it is called Debugging'}},
+      {t:'tf',q:{ar:'الـ IDE هي بيئة تطوير متكاملة',en:'IDE stands for Integrated Development Environment'},a:true,exp:{ar:'صح! مثل VS Code وPyCharm وWebStorm',en:'Correct! Examples: VS Code, PyCharm, WebStorm'}},
+    ]
+  };
+  const bank = banks[id] || banks.default;
+  const nameGrps_ar = ['المتغيرات','الشروط','الحلقات','الدوال','الكلاسات','المصفوفات','الاستثناءات','الملفات','المكتبات','مشاريع'];
+  const nameGrps_en = ['Variables','Conditions','Loops','Functions','Classes','Arrays','Exceptions','Files','Libraries','Projects'];
+  const levels = [];
+  for (let i=0; i<100; i++) {
+    const g = Math.floor(i/10);
+    levels.push({
+      lvl:i+1,
+      nameAr:`${nameGrps_ar[g]} — المستوى ${i+1}`,
+      nameEn:`${nameGrps_en[g]} — Level ${i+1}`,
+      stars:0,
+      qs: Array.from({length:5},(_,q) => bank[(i*3+q)%bank.length])
+    });
+  }
+  return levels;
+}
+
+const DATA = LANGS.map(l => ({...l, levels: genQ(l.id)}));
+
+// ════════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════════
+let UI = 'ar', CL = null, CLvl = 0, activeVid = null;
+let Qs=[], qI=0, sc=0, answered=false, totalPts=0;
+
+const t = k => TR[UI][k] || TR.ar[k] || k;
+const tx = o => typeof o==='object' ? (o[UI]||o.ar) : o;
+
+// ════════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════════
+function init(){buildLangs();applyUI()}
+
+function buildLangs(filter,cat){
+  const g = document.getElementById('langsGrid');
+  g.innerHTML='';
+  let list = DATA;
+  if (cat && cat!=='all') list = list.filter(l=>l.cat===cat);
+  if (filter) {
+    const q=filter.toLowerCase();
+    list = list.filter(l => l.n.toLowerCase().includes(q)||(l.d.ar||'').toLowerCase().includes(q)||(l.d.en||'').toLowerCase().includes(q));
+  }
+  list.forEach(l=>{
+    const done = l.levels.filter(lv=>lv.stars>0).length;
+    const pct=(done/100)*100;
+    const d=document.createElement('div');
+    d.className='lc';
+    d.style.setProperty('--c1',l.c1);d.style.setProperty('--c2',l.c2);
+    const lvl=l.lv[UI]||l.lv.ar;
+    d.innerHTML=`
+      <span class="lc-icon">${l.icon}</span>
+      <div class="lc-name">${l.n}</div>
+      <div class="lc-tag">${lvl} · ${l.vids.ar.length} ${UI==='ar'?'فيديو':'videos'} · 100 ${UI==='ar'?'مستوى':'levels'}</div>
+      <div class="lc-bar"><div class="lc-bar-in" style="width:${pct}%;background:linear-gradient(90deg,${l.c1},${l.c2})"></div></div>
+    `;
+    d.onclick=()=>openCourse(l.id);
+    g.appendChild(d);
+  });
+}
+
+function filterLangs(v){buildLangs(v,null)}
+function filterCat(c){buildLangs(null,c)}
+
+function setUI(l){
+  UI=l;
+  document.getElementById('bAr').classList.toggle('on',l==='ar');
+  document.getElementById('bEn').classList.toggle('on',l==='en');
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  applyUI();
+  if(CL) renderCourse();
+}
+
+function applyUI(){
+  const el=(id,k)=>{const e=document.getElementById(id);if(e)e.textContent=t(k)};
+  el('hPill','pill');el('hSub','sub');el('bkTxt','bk');
+  el('secH','secH');el('secP','secP');el('lvlSelH','lvlSel');el('lvlNote','lvlNote');
+  el('tabVtxt','tabV');el('tabQtxt','tabQ');el('lvlsH','lvlsH');el('lvlsSub','lvlsSub');
+  el('qbkTxt','qbk');el('retryTxt','retry');el('moreTxt','more');
+  el('st1','st1');el('st2','st2');el('st3','st3');el('ftSub','ftSub');
+  document.getElementById('navSearch').placeholder = UI==='ar'?'ابحث عن لغة...':'Search a language...';
+  buildLangs();
+}
+
+// ════════════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════════════
+function show(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function goHome(){CL=null;document.getElementById('navSearch').value='';buildLangs();show('home')}
+function goCoursePg(){if(CL)openCourse(CL.id);else goHome()}
+
+// ════════════════════════════════════════════
+//  COURSE PAGE
+// ════════════════════════════════════════════
+function openCourse(id){
+  CL = DATA.find(l=>l.id===id);
+  CLvl = 0;
+  renderCourse();
+  swTab('v');
+  show('coursePg');
+}
+
+function renderCourse(){
+  // Hero
+  const bads = '';
+  document.getElementById('cpIcon').textContent = CL.icon;
+  document.getElementById('cpName').textContent = CL.n;
+  document.getElementById('cpDesc').textContent = tx(CL.d);
+  // Level grid
+  buildLvlGrid();
+  // Videos
+  renderVids();
+  // Quiz levels
+  renderLvlsList();
+  document.getElementById('vidH').textContent = UI==='ar'?`📺 فيديوهات ${CL.n}`:`📺 ${CL.n} Videos`;
+}
+
+function buildLvlGrid(){
+  const g=document.getElementById('lvlGrid'); g.innerHTML='';
+  CL.levels.forEach((lv,i)=>{
+    const locked=i>0 && CL.levels[i-1].stars===0;
+    const b=document.createElement('div');
+    const cls=locked?'lock':lv.stars>0?'done':(i===0?'act':'');
+    b.className=`lvl-btn ${cls}`;
+    b.textContent=i+1;
+    b.title=locked?t('locked'):lv.stars>0?t('done'):`${t('lvl')} ${i+1}`;
+    if(!locked) b.onclick=()=>{CLvl=i;swTab('q');renderLvlsList()};
+    g.appendChild(b);
+  });
+}
+
+function renderVids(){
+  const vids = CL.vids[UI] || CL.vids.ar;
+  const g=document.getElementById('vidsGrid'); g.innerHTML='';
+  vids.forEach((v,i)=>{
+    const thumb=`https://img.youtube.com/vi/${v.id}/mqdefault.jpg`;
+    const ytUrl=`https://www.youtube.com/watch?v=${v.id}`;
+    const card=document.createElement('div');
+    card.className='vc';
+    card.innerHTML=`
+      <div class="vc-thumb">
+        <img src="${thumb}" alt="${v.t}" loading="lazy">
+        <div class="vc-overlay"><div class="vc-play">▶</div></div>
+        <span class="vc-dur">${v.dur}</span>
+        <span class="vc-lang">${UI==='ar'?'🇦🇪 عربي':'🇺🇸 EN'}</span>
+      </div>
+      <div class="vc-info">
+        <div class="vc-n">${UI==='ar'?'درس':'Lesson'} ${i+1} · ${CL.n}</div>
+        <div class="vc-title">${v.t}</div>
+        <div class="vc-meta">
+          <span class="vc-ch">📺 ${v.ch}</span>
+          <span class="vc-views">👁 ${v.v}</span>
+        </div>
+        <button class="yt-btn" onclick="event.stopPropagation();window.open('${ytUrl}','_blank')">▶ ${t('openYT')} ↗</button>
+      </div>
+    `;
+    card.onclick=()=>openVidModal(v);
+    g.appendChild(card);
+  });
+}
+
+function renderLvlsList(){
+  const list=document.getElementById('lvlsList'); list.innerHTML='';
+  const start=Math.floor(CLvl/10)*10;
+  const end=Math.min(start+10,100);
+  for(let i=start;i<end;i++){
+    const lv=CL.levels[i];
+    const locked=i>0 && CL.levels[i-1].stars===0;
+    const stars=lv.stars>0?'⭐'.repeat(lv.stars)+'☆'.repeat(3-lv.stars):'☆☆☆';
+    const d=document.createElement('div');
+    d.className='lv'+(locked?' lock2':'');
+    d.innerHTML=`
+      <div class="lv-num" style="background:linear-gradient(135deg,${CL.c1},${CL.c2});color:#fff">${i+1}</div>
+      <div>
+        <div class="lv-name">${UI==='ar'?lv.nameAr:lv.nameEn}</div>
+        <div class="lv-sub">5 ${t('qs')} ${locked?'🔒':lv.stars>0?'✅':''}</div>
+      </div>
+      <span class="lv-stars">${locked?'🔒':stars}</span>
+    `;
+    if(!locked) d.onclick=()=>startLvl(i);
+    list.appendChild(d);
+  }
+  // Page nav
+  const nav=document.createElement('div');
+  nav.style='display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;justify-content:center';
+  for(let p=0;p<10;p++){
+    const btn=document.createElement('button');
+    btn.className='lvl-btn'+(p===Math.floor(CLvl/10)?' act':'');
+    btn.textContent=`${p*10+1}–${Math.min(p*10+10,100)}`;
+    btn.style='min-width:54px;font-size:11px';
+    btn.onclick=()=>{CLvl=p*10;renderLvlsList();buildLvlGrid()};
+    nav.appendChild(btn);
+  }
+  list.appendChild(nav);
+}
+
+function swTab(tab){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById(tab==='v'?'tabV2':'tabQ2').classList.add('on');
+  document.getElementById('tcVids').style.display=tab==='v'?'block':'none';
+  document.getElementById('tcLvls').style.display=tab==='q'?'block':'none';
+}
+
+// ════════════════════════════════════════════
+//  VIDEO MODAL
+// ════════════════════════════════════════════
+function openVidModal(v){
+  activeVid = v;
+  document.getElementById('mTitle').textContent=v.t;
+  document.getElementById('mCh').textContent=`📺 ${v.ch} · ${v.dur} · 👁 ${v.v}`;
+  document.getElementById('vidFrame').src=`https://www.youtube.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1`;
+  document.getElementById('vidModal').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeVidModal(){
+  document.getElementById('vidModal').classList.remove('on');
+  document.getElementById('vidFrame').src='';
+  document.body.style.overflow='';
+}
+function openYT(){
+  if(activeVid) window.open(`https://www.youtube.com/watch?v=${activeVid.id}`,'_blank');
+}
+function closeModal(e){if(e.target===document.getElementById('vidModal'))closeVidModal()}
+
+// ════════════════════════════════════════════
+//  QUIZ
+// ════════════════════════════════════════════
+function startLvl(idx){
+  CLvl=idx;
+  Qs=[...CL.levels[idx].qs];
+  qI=0;sc=0;answered=false;
+  document.getElementById('liveSc').textContent=0;
+  renderQ();
+  show('quizPg');
+}
+
+function renderQ(){
+  answered=false;
+  document.getElementById('fbEl').className='fb';
+  document.getElementById('nxtBtn').className='nxt';
+  const q=Qs[qI];
+  document.getElementById('progI').style.width=(qI/Qs.length*100)+'%';
+  document.getElementById('qN').textContent=`${qI+1}/${Qs.length}`;
+
+  const tm={
+    mcq:{label:t('mcq'),bg:'rgba(108,99,255,.2)',col:'#c4b5fd'},
+    tf: {label:t('tf'), bg:'rgba(0,217,255,.2)', col:'#67e8f9'},
+    fill:{label:t('fill'),bg:'rgba(255,95,87,.2)',col:'#fca5a5'},
+  };
+  const m=tm[q.t]||tm.mcq;
+  const qText=tx(q.q);
+  let html=`<span class="qtag" style="background:${m.bg};color:${m.col}">${m.label}</span>
+    <p class="qtxt">${qText}</p>
+    ${q.code?`<div class="qcode">${q.code}</div>`:''}`;
+
+  if(q.t==='mcq'){
+    const L=UI==='ar'?['أ','ب','ج','د']:['A','B','C','D'];
+    const opts=typeof q.o==='object'&&!Array.isArray(q.o)?q.o[UI]||q.o.ar:q.o;
+    html+=`<div class="opts">`+opts.map((op,i)=>`<button class="opt" onclick="ansMCQ(${i})"><span class="opt-l">${L[i]}</span>${op}</button>`).join('')+`</div>`;
+  } else if(q.t==='tf'){
+    const tl=UI==='ar'?'✅ صح':'✅ True', fl=UI==='ar'?'❌ غلط':'❌ False';
+    html+=`<div class="tf-row"><button class="tf" onclick="ansTF(true)" style="border-color:var(--a4)">${tl}</button><button class="tf" onclick="ansTF(false)" style="border-color:var(--a3)">${fl}</button></div>`;
+  } else {
+    html+=`<input class="finp" id="finp" placeholder="${t('fillPh')}" onkeydown="if(event.key==='Enter')doFill()"><button class="cbtn" onclick="doFill()">${t('confirm')}</button>`;
+  }
+  document.getElementById('qCard').innerHTML=html;
+  if(q.t==='fill') setTimeout(()=>document.getElementById('finp')?.focus(),80);
+}
+
+function showFb(ok,expRaw){
+  answered=true;
+  const exp=tx(expRaw)||expRaw;
+  const el=document.getElementById('fbEl');
+  el.className='fb on '+(ok?'ok2':'no2');
+  el.innerHTML=`<div class="fbh">${ok?t('correct'):t('wrong')}</div><div class="fbe">${exp}</div>`;
+  const nb=document.getElementById('nxtBtn');
+  nb.className='nxt on';
+  nb.textContent=qI+1<Qs.length?t('nxtQ'):t('showRes');
+}
+
+function ansMCQ(idx){
+  if(answered)return;
+  const q=Qs[qI];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const btns=document.querySelectorAll('.opt');
+  const ok=idx===q.a;
+  btns[idx].classList.add(ok?'ok':'no');
+  if(!ok&&btns[q.a])btns[q.a].classList.add('ok');
+  if(ok){sc++;document.getElementById('liveSc').textContent=sc}
+  showFb(ok,q.exp);
+}
+
+function ansTF(val){
+  if(answered)return;
+  const q=Qs[qI];
+  document.querySelectorAll('.tf').forEach(b=>b.disabled=true);
+  const ok=val===q.a;
+  const btns=document.querySelectorAll('.tf');
+  btns[val?0:1].style.background=ok?'rgba(0,230,118,.2)':'rgba(255,95,87,.2)';
+  if(!ok)btns[q.a?0:1].style.background='rgba(0,230,118,.2)';
+  if(ok){sc++;document.getElementById('liveSc').textContent=sc}
+  showFb(ok,q.exp);
+}
+
+function doFill(){
+  if(answered)return;
+  const inp=document.getElementById('finp'); if(!inp)return;
+  const q=Qs[qI];
+  const user=inp.value.trim().toLowerCase().replace(/['"]/g,'');
+  const corr=q.a.toLowerCase().replace(/['"]/g,'');
+  const ok=user===corr||corr.includes(user)&&user.length>=2;
+  inp.disabled=true;
+  inp.classList.add(ok?'ok':'no');
+  if(!ok){
+    const hint=document.createElement('div');
+    hint.style='text-align:center;margin-top:7px;color:var(--a4);font-family:Fira Code,monospace;font-size:13px';
+    hint.textContent=`${t('correctAns')} ${q.a}`;
+    inp.after(hint);
+  }
+  if(ok){sc++;document.getElementById('liveSc').textContent=sc}
+  showFb(ok,q.exp);
+}
+
+function nextQ(){
+  qI++;
+  if(qI>=Qs.length)showResult();else renderQ();
+}
+
+function showResult(){
+  const tot=Qs.length,pct=sc/tot;
+  let em,h,msg,stars;
+  if(pct===1){em='🏆';h=t('perfect');msg=t('pmsg');stars=3}
+  else if(pct>=.6){em='🌟';h=t('great');msg=t('gmsg');stars=2}
+  else{em='💪';h=t('tryAgain');msg=t('tmsg');stars=1}
+
+  CL.levels[CLvl].stars=Math.max(CL.levels[CLvl].stars,stars);
+  totalPts+=sc*10;
+  document.getElementById('ptsEl').textContent=totalPts;
+
+  document.getElementById('resEm').textContent=em;
+  document.getElementById('resH').textContent=h;
+  document.getElementById('resSc').textContent=sc;
+  document.getElementById('resTot').textContent=tot;
+  document.getElementById('resStars').textContent='⭐'.repeat(stars)+'☆'.repeat(3-stars);
+  document.getElementById('resMsg').textContent=msg;
+
+  show('resPg');
+  buildLvlGrid();
+  if(pct===1)confetti();
+}
+
+function retryLvl(){startLvl(CLvl)}
+
+// ════════════════════════════════════════════
+//  CONFETTI
+// ════════════════════════════════════════════
+function confetti(){
+  const cols=['#6c63ff','#00d9ff','#ff5f57','#ffb300','#00e676','#ff69b4'];
+  for(let i=0;i<80;i++){
+    setTimeout(()=>{
+      const el=document.createElement('div');
+      el.className='cp';
+      const s=7+Math.random()*9;
+      el.style.cssText=`left:${Math.random()*100}vw;top:-20px;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.4?'50%':'3px'};animation-duration:${2+Math.random()*2.5}s;animation-delay:${Math.random()*.6}s`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),4500);
+    },i*22);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
